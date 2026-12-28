@@ -384,6 +384,30 @@ def main():
             msgs = [f["message"] for f in (d or {}).get("findings", []) if f["level"] == "note"]
             check("render_check density: wall of text on a public first screen -> NOTE; Latin measure in chars",
                   any("of the first screen" in m and "wall of text" in m for m in msgs) and any("past the measure" in m and "chars/line" in m for m in msgs), f"{msgs}")
+            # the eight UI principles: a plain page is flagged, a composed one is not; LOOK never fails the run
+            kpi = "".join(f'<div style="border:1px solid #ddd;padding:16px;border-radius:8px"><b style="font-size:20px">{i}</b><p>รายการ</p></div>' for i in range(4))
+            flat = write(os.path.join(tmp, "flat.html"), '<!doctype html><html lang="th"><body style="margin:0 24px;font:16px/1.6 sans-serif;background:#fff"><main><h1 style="font-size:20px">ภาพรวม</h1>'
+                         f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">{kpi}</div><h2 style="font-size:18px;margin:16px 0">งานค้าง</h2><p>ไม่มีงานค้าง</p></main><footer>ท้ายหน้า</footer></body></html>')
+            good = write(os.path.join(tmp, "good.html"), '<!doctype html><html lang="en"><body style="margin:0 24px;font:16px/1.6 sans-serif;background:#fff;color:#111"><main><h1 style="font-size:72px;line-height:1">One clear thing</h1>'
+                         '<p>Short support.</p><section style="background:#123;color:#fff;height:500px;padding:40px"><h2>Second tone</h2><p>Text.</p></section></main><footer>End</footer></body></html>')
+            got = {}
+            for nm, pg in (("flat", flat), ("good", good)):
+                rc, out, err = js("render_check.js", pg, "--widths", "1440", "--schemes", "light", "--viewport-shots", "--scroll-budget", "0", "--out", os.path.join(tmp, nm + "-out"), "--json", cwd=empty)
+                d = jdoc(out) or {}
+                got[nm] = ({x["n"]: x["state"] for v in d.get("viewports", []) for x in v.get("principles", [])}, [f["level"] for f in d.get("findings", []) if f["rule"] == "principle"])
+            check("render_check principles: eight rows; plain page -> LOOK on hierarchy and 60-30-10, composed page ok on both; notes only",
+                  len(got["flat"][0]) == 8 and got["flat"][0][2] == got["flat"][0][8] == "LOOK" and got["good"][0][2] == got["good"][0][8] == "ok" and set(got["flat"][1]) == {"note"}, str(got))
+            # 9 alive: a queue needs three forms, a bare table is flagged, a form has no quota
+            rowsh = "".join(f'<tr><td>{{}}คำขอ {i}</td><td>{i}00</td></tr>' for i in range(5))
+            wrap = '<!doctype html><html lang="th"><head><meta name="robots" content="noindex"></head><body style="font:16px/1.6 sans-serif"><main><h1>คิวงาน</h1>%s</main></body></html>'
+            pages = {"bare": "<table>" + rowsh.replace("{}", "") + "</table>",
+                     "queue": "<table>" + rowsh.replace("{}", '<span class="avatar">กข</span>') + '</table><div class="progress" style="width:90px;height:8px;background:#28c"></div>',
+                     "form": "".join(f'<label>ช่อง {i} <input name="f{i}"></label>' for i in range(4))}
+            alive = {}
+            for nm, inner in pages.items():
+                rc, out, err = js("render_check.js", write(os.path.join(tmp, nm + ".html"), wrap % inner), "--widths", "1440", "--schemes", "light", "--viewport-shots", "--scroll-budget", "0", "--out", os.path.join(tmp, nm + "-out"), "--json", cwd=empty)
+                alive[nm] = [x["state"] for v in (jdoc(out) or {}).get("viewports", []) for x in v.get("principles", []) if x["n"] == 9]
+            check("render_check alive: bare table LOOK, queue with people and progress ok, form n/a", alive == {"bare": ["LOOK"], "queue": ["ok"], "form": ["n/a"]}, str(alive))
             rc, out, err = js("render_check.js", long_, "--scroll-budget", "-1", cwd=empty, timeout=30)
             check("render_check --scroll-budget -1 -> exit 2", rc == 2 and err.startswith("error: "), f"rc={rc} {err[-200:]}")
             check("browser cases left the cwd empty", not os.listdir(empty), str(os.listdir(empty)))

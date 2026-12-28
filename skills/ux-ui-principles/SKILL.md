@@ -22,42 +22,42 @@ description: >-
 Turn principles into decisions a team can implement and verify. Match the user's
 language (Thai for Thai requests; technical identifiers stay in English).
 
-**This file only routes. The rules, values, checklists and examples live in the
-reference files.** Before you answer, ask or build, open every **bold** file in each
-row that matches the request, then the others as the work needs them, and apply
-them. A request often matches two or more rows (a landing page *and* its back office;
-a page type *and* a review): open the bold files of **every** matching row before the
-first reply, even when that reply is only the interview questions. An answer written from this file alone misses the required states, gates
-and values — that is a defect, not a shortcut. Read one or two files per decision,
-not whole folders. Listing or globbing `references/` is not opening a file: open the
-named file itself, even for a one-line ANSWER question. When there is nothing to
-inspect (empty directory, no page attached), still open the routed files and work
-from the brief; never stop at "nothing to finish".
+**This file only routes; rules and values live in the references.** Open the **bold** files of
+every matching row before you answer, ask or build, then others only when a decision needs them.
+Listing or globbing a folder is not opening a file. An answer from this file alone misses required
+states and values. Nothing to inspect (empty directory, no page attached)? Open the routed files and
+work from the brief.
 
-**Cross-cutting rules (apply on top of the table):**
-- A stack is named or visible (React, Tailwind, shadcn / `components.json`, React
-  Native, Flutter, Swift) → open its rule file too: [tailwind](references/tailwind.md),
+**Anything visible → [UI core](references/ui-core.md), always, before other visual files.** It owns
+the eight principles (contrast, hierarchy, whitespace, proximity, alignment, line length,
+consistency, 60-30-10), the build order and which rule wins when files disagree. Correct UX with a
+plain UI is an unfinished job.
+
+**Reading budget.** Long reading lowers quality: about 4 files before the first reply, about 3 more
+while building, one or two per decision. Take the matching section, not every linked file.
+
+**On top of the table:**
+- A stack is named or visible → its rule file: [tailwind](references/tailwind.md),
   [shadcn rules](references/shadcn-rules.md), [build recipes](references/build-recipes.md),
   **[mobile native](references/mobile-native.md)** for any phone-app code.
-- Changing an existing built page (add a section, fix a state, restyle) → **[design memory](references/design-memory.md)**
-  (respect its DESIGN.md) and **[build recipes](references/build-recipes.md)**, plus the
-  row for what is being added.
+- Changing an existing built page → **[design memory](references/design-memory.md)** (respect its
+  DESIGN.md) and **[build recipes](references/build-recipes.md)**, plus the row for what is added.
 
 ## 1. Route the request (open these first)
 
 | The request is about | Open |
 |---|---|
-| Admin / back-office / internal tool page (records, approval, audit, access, settings) | **[back office](references/back-office.md)**, **[page spec](assets/page-spec.md)**, blueprints in [admin layouts](assets/layouts/admin.md); money, approvals, permissions or deletion → [trust, security, privacy](references/trust-security-privacy.md) |
+| Admin / back-office / internal tool page (records, approval, audit, access, settings) | **[UI core](references/ui-core.md)** when it is designed or built, **[back office](references/back-office.md)**, **[page spec](assets/page-spec.md)**, blueprints in [admin layouts](assets/layouts/admin.md); money, approvals, permissions or deletion → [trust, security, privacy](references/trust-security-privacy.md) |
 | Customer-facing app screen (account, checkout, booking, onboarding) | **[customer UI](references/customer-ui.md)**, **[page spec](assets/page-spec.md)**, blueprints in [accounts](assets/layouts/accounts.md) / [commerce](assets/layouts/commerce.md), [app-screen rules](references/app-screen-rules.md); checkout or sign-up fields, consent boxes, fees → **[forms](references/forms.md)**; pending / processing payment → **[patterns](references/patterns.md)**; on a phone → **[mobile native](references/mobile-native.md)** |
 | States (loading, empty, error, success), async outcomes, dialogs, bulk actions, dashboards behavior | **[patterns](references/patterns.md)**; dashboard / admin / CRM screens → **[app-screen rules](references/app-screen-rules.md)** §7 (doctrine + state matrix) |
-| Landing / marketing / public page (any business: clinic, café, SaaS …), new look, redesign, "ทำให้สวยขึ้น" | Before the first reply, even the interview: **[design quality](references/design-quality.md)** §2 (what reads as generated — name the devices you see), **[design direction](references/design-direction.md)** §9, **[direction library](references/direction-library.md)** (the interview shows its previews) and **[marketing copy](references/marketing-copy.md)** (Round A asks for the offer and proof it needs). Before building: **`python3 scripts/look.py <kind>`** (open every image it lists), **[design quality](references/design-quality.md)**, **[visual system](references/visual-system.md)**, **[visual assets](references/visual-assets.md)**, [direction recipes](references/direction-recipes.md), [marketing layouts](assets/layouts/marketing.md); after the interview also [color palette](references/color-palette.md) and [motion](references/motion.md) |
+| Landing / marketing / public page (any business), new look, redesign, "ทำให้สวยขึ้น" | First reply: **[UI core](references/ui-core.md)**, **[design quality](references/design-quality.md)** §1–2, **[design direction](references/design-direction.md)** §9, **[direction library](references/direction-library.md)** §1 (previews for the interview); page needs an offer or proof → **[marketing copy](references/marketing-copy.md)**. Building: `python3 scripts/look.py <kind>` (open its images) and **[visual assets](references/visual-assets.md)**. Only when that decision comes up: [direction recipes](references/direction-recipes.md), [visual system](references/visual-system.md), [color palette](references/color-palette.md), [motion](references/motion.md), [marketing layouts](assets/layouts/marketing.md) |
 | Switch the look / theme / direction ("from the previews") of an existing page | **[direction library](references/direction-library.md)** (the previews are in this skill: `assets/directions/previews/`), [direction recipes](references/direction-recipes.md), [tokens to code](references/tokens-export.md) |
 | Colors, palette, contrast, dark mode | [color palette](references/color-palette.md) |
 | Animation / motion | [motion](references/motion.md) |
 | Type, spacing, radius, tokens, Thai + Latin faces, headline length, density ("แน่นไป", too much text, line length, compact mode) | **[visual system](references/visual-system.md) Part A** ("Content widths", "Density"); "looks cluttered", "อ่านแล้วเหนื่อย", how to measure it → also [measurement](references/measurement.md) "Perceived clutter"; measured values → [visual system](references/visual-system.md) Part C; token naming, focus ring, radius/breakpoint/density norms, gov-style service flows → [design system benchmarks](references/design-system-benchmarks.md) |
 | Starting a design system or tokens from nothing (which tokens, focus style, radius, breakpoints) | **[visual system](references/visual-system.md) Part A**, **[design system benchmarks](references/design-system-benchmarks.md)**, [accessibility](references/accessibility.md) (focus, targets); public-sector / multi-step service → also [forms](references/forms.md) §7 |
 | Layout, hierarchy, mobile web composition, which sections a page needs | **[layout index](assets/layouts/index.md)** (page anatomy by job, then one category file), [visual system](references/visual-system.md) Part B |
-| "ดูยาก / รก / ไม่สวย", focal point, signal budget | [design quality](references/design-quality.md) §7 |
+| "ดูยาก / รก / ไม่สวย", "UX ถูกแต่ไม่สวย", focal point, signal budget | **[UI core](references/ui-core.md)** §1–3, **[design quality](references/design-quality.md)** §7 |
 | Forms (fields, validation, multi-step and review step, Thai address / phone / ID) | **[forms](references/forms.md)** |
 | Which component (modal vs drawer vs page, select vs radio, toast vs banner …); component states and keyboard | **[components usage](references/components-usage.md)**, [component states](references/component-states.md); grids, drag, pickers, rich text, tours → [advanced components](references/advanced-components.md) |
 | Navigation, menus, tab bars, settings-page structure, IA, journeys, permissions model | **[navigation grouping](references/navigation-grouping.md)**, [experience architecture](references/experience-architecture.md); phone-app tabs or nav → also **[mobile native](references/mobile-native.md)** |
@@ -122,64 +122,35 @@ the page pattern. Precedence when sources disagree: [design memory](references/d
 
 ## 3. Defaults that must not be skipped
 
-For any **public page, website, landing, new look or redesign**, and for **product UI
-(dashboard, admin, console) when it is built from scratch**, in order, unless
-the user or an approved DESIGN.md already decides them. Correct is not the bar; the
-page must look designed, and this skill holds the examples that show how:
+For a **public page or new look**, and **product UI built from scratch**, in order, unless the user
+or an approved DESIGN.md already decides them:
 
-1. **Interview before code** when there is no DESIGN.md and no stated direction:
-   [design direction](references/design-direction.md) §9 (Round A business, B taste
-   with pictures on the client's subject in different layouts, C confirm), then `scripts/design_md.py … --wire`. An existing
-   product without DESIGN.md runs ONBOARD instead. Away: pick by subject and say so.
-   The **shape** question is never skipped, even when rounds are merged or a direction
-   is picked from the previews: a direction fixes palette and type, not shape.
-   Round B always offers **"research the market first"**: what local sites of the kind
-   converge on, what design-led ones do, three gaps (§9 "Market research",
-   `assets/market/`, `scripts/market_fetch.js`). Recommend it when `look.py <kind>`
-   prints no market study.
-2. **Look before you build.** Run `python3 scripts/look.py <kind> [--direction <id>]`
-   (kind: landing, cafe, clinic/dental, saas, dashboard, deck, report, cover, mobile, portfolio …; Thai words
-   such as คาเฟ่, หลังบ้าน, สไลด์, รายงาน work; document/invoice/resume print the nearest kinds; `--kinds` lists all;
-   app screens also take a tag — crm, finance, ai-chat, auth/login, canvas, builder, editor, inbox, marketplace, dev …;
-   every picture comes from the skill's [template library](assets/LIBRARY.md): take the move, never the look) and open **every**
-   image it lists: real designed pages of your kind, the market study's sites and facts when
-   one exists, then the direction's preview and its product UI. Name in the answer which you looked at and the one move you take from
-   them. When it lists fewer than three pages of your kind and no market study, run the
-   market research (§9) with `scripts/market_fetch.js` and record it, so the next page of
-   that kind starts from it; name one move from each design-led site, take three to five. Then `scripts/direction_recipe.py <id>` (tokens, bans, required components; its
-   radius is a **default** to check against the subject, not a rule) and
-   start from the composition it names in `scripts/compositions.js`. Never default to
-   warm cream + serif + terracotta or near-black + one neon accent ([design quality](references/design-quality.md) §2).
-   **Product UI adds four musts.** (a) Pick a look from `assets/backoffice/styles.json`
-   (or the direction's product UI) and say which; never invent a palette from "green
-   brand". (b) Load that look's real fonts (`<link>` or `@font-face`, with a fallback
-   stack); `system-ui` alone is the generic look. (c) A brand mark plus **one
-   signature element** (see [app-screen rules](references/app-screen-rules.md) §8).
-   (d) Empty and first-run states with a voice and a next action, not "No data".
-3. **Write the plan** ([design quality](references/design-quality.md) §1): idea
-   sentence, competitor test, **subject shapes** (3–5 objects from the client's world →
-   corners, buttons, crops, signature), one live thing, **one decisive move**; values from
-   [visual system](references/visual-system.md) Part C §1–§6 (display size, tracking,
-   section rhythm), not from habit.
-4. **Pictures:** real photographs ([visual assets](references/visual-assets.md) §2b)
-   when you can reach the web; otherwise type-led and fragment-led. Never generic
-   clip-art illustration (a cup, a rocket, a blob) as the hero.
-5. **Palette** from the chosen keyword ([color palette](references/color-palette.md)),
-   **motion baseline** with a reduced-motion branch ([motion](references/motion.md) §1),
-   **mobile composition** designed for 390px, not the desktop shrunk.
-6. **Check before delivery (any built page, back office included):**
-   `python3 scripts/check.py <page>` runs every static check in one go (script syntax
-   and globals that clash with `window`, template devices, contrast pairs, state markers)
-   and, with `--render`, the 1440/390 light/dark render plus `fold_check.js` (CTA above the
-   390×844 fold); public pages also get a metadata line (title, description, canonical, OG); back-office pages add
-   `--admin <list|detail|form|dashboard>` (numeric columns, disabled-with-reason, sticky bars, every `?state=` rendered).
-   Run the live thing or main task once with `flow_check.js steps.json`, including a failure
-   path. With placeholders, list them with `placeholders.py`. Fix each failure or waive it in
-   one sentence. Without a shell, walk [design quality](references/design-quality.md) §2
-   row by row, wrap page scripts in an IIFE, and list each device as absent or waived.
-7. **Look at the render** beside the pictures from step 2 and run the
-   [visual system](references/visual-system.md) Part C §13 craft pass: fix the top three
-   differences. No browser: say *not rendered*, never "looks good".
+1. **Interview before code** when there is no DESIGN.md and no stated direction
+   ([design direction](references/design-direction.md) §9: business, taste with pictures, confirm;
+   then `scripts/design_md.py … --wire`). The **shape** question is never skipped. Round B offers
+   "research the market first" (recommended when `look.py` lists no market study). Existing product
+   without DESIGN.md → ONBOARD. User away → pick by subject, mark *assumed*.
+2. **Look before you build.** `python3 scripts/look.py <kind> [--direction <id>]` (`--kinds` lists
+   kinds and tags; Thai words work) reads the [template library](assets/LIBRARY.md). Open what it
+   lists and name the one move you take: the move, never the look. Then `scripts/direction_recipe.py <id>` and a composition from
+   `scripts/compositions.js`.
+   **Product UI:** pick a look from `assets/backoffice/styles.json`, load its real fonts, add a brand
+   mark, meet the richness minimum in [UI core](references/ui-core.md) §3b (shell, live domain object,
+   four forms of evidence, people and time; customer app: §3c), and write empty and first-run states with a next action.
+3. **Plan in five lines** ([design quality](references/design-quality.md) §1): idea sentence,
+   competitor test, subject shapes, one live thing, and the ranking A / B / C of what is on screen
+   ([UI core](references/ui-core.md) §2).
+4. **Build in the UI core order:** greyscale layout → separation → 60-30-10 colour → character →
+   finish. Real photographs or working fragments ([visual assets](references/visual-assets.md)
+   §2b), never generic clip-art. Motion has a reduced-motion branch; 390px is its own composition.
+5. **Check:** `python3 scripts/check.py <page> --render` (back office: add
+   `--admin <list|detail|form|dashboard>`). Read the `principles` lines and act on each `LOOK`. Run
+   the main task once with `flow_check.js`, including a failure path; list placeholders with
+   `placeholders.py`. Fix each failure or waive it in one sentence.
+6. **Look at the screenshots** beside the pictures from step 2 ([UI core](references/ui-core.md) §5)
+   and fix the three largest differences. Scripts passing is not "beautiful". No browser: say
+   *not rendered*. No shell: walk the eight principles and
+   [design quality](references/design-quality.md) §2 by hand.
 
 For any **Critical** work (money, approvals, permissions, irreversible or legal
 actions): ask the business rules you cannot infer, specify the unknown/pending

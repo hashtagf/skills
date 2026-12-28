@@ -147,7 +147,7 @@ from its landing page.
 [content design](content-design.md) or [marketing copy](marketing-copy.md),
 [data visualization](data-visualization.md), [ai features](ai-features.md),
 [trust/security/privacy](trust-security-privacy.md);
-visual: [visual system](visual-system.md) Part B (hierarchy, grouping, Thai text), [visual system](visual-system.md) Part A, [color palette](color-palette.md),
+visual: **[UI core](ui-core.md) first** (eight principles, build order), then as needed [visual system](visual-system.md), [color palette](color-palette.md),
 [design quality](design-quality.md) §7, [visual assets](visual-assets.md),
 [visual system](visual-system.md) Part C §13 craft pass, [iconography](iconography.md).
 Evidence behind values and wording, open only to justify or check a choice:
@@ -163,9 +163,7 @@ Evidence behind values and wording, open only to justify or check a choice:
 
 Apply principles selectively: for each decision connect evidence → affected
 task → principle → proposed behavior → verification; no list of laws
-disconnected from the UI. Finish with a visual pass (focal point,
-containers, density, color roles — [design quality](design-quality.md) §7) and the
-craft pass with measured values ([visual system](visual-system.md) Part C §13).
+disconnected from the UI. Finish with the build order and render checks in [UI core](ui-core.md) §2 and §5.
 
 **Any form on the page** (sign-up, checkout, settings, filters with
 input, create/edit) makes [forms](forms.md) mandatory: per-field rules
@@ -410,11 +408,12 @@ Critical) sets how much to specify and verify; *rule classes* (Floor / Reflex / 
 | [layout index](../assets/layouts/index.md), [specification](../assets/layouts/specification.md) | 43 blueprints in 8 categories; the shared contract | 3 |
 | [worked examples](../assets/layouts/worked-examples.md), [back-office worked examples](../assets/layouts/worked-examples-back-office.md), [OpenDesign](../assets/layouts/opendesign.md) | Deliverable depth; external references | 3, 4 |
 | **Visual and design system** | | |
+| **[UI core](ui-core.md)** | The eight principles with one set of numbers, build order, plain → designed swaps, which rule wins | 3, 4, 6, 7 |
 | [visual system](visual-system.md) Part A | Token layers, type scale, Thai + Latin faces, headline length, spacing, radius, elevation, density, focus | 4 |
 | [color palette](color-palette.md) | Roles and role names, semantic colors, contrast pairs, dark, OKLCH recipe, starter palettes | 4 |
-| [visual system](visual-system.md) Part B | Hierarchy, grouping, responsive, mobile web composition, Thai text, page rhythm | 3, 4, 7 |
+| [visual system](visual-system.md) Part B | Responsive, tablet, mobile web composition, Thai text, page rhythm | 3, 4, 7 |
 | [design quality](design-quality.md) §7 | Focal point, containers, signal budget, "ดูยาก / รก / ไม่สวย" diagnosis | 4, 6 |
-| [design quality](design-quality.md) | Reading order for public pages, template devices to avoid, structural slop, render critique | 3 (§1–2b), 6 (§5) |
+| [design quality](design-quality.md) | Idea and subject shapes, template devices to avoid, structural slop, render critique | 3 (§1–2b), 6 (§5) |
 | [visual assets](visual-assets.md) | What picture goes in each section when there are no photos | 4 |
 | [visual system](visual-system.md) Part C | Measured values: type, tone, spacing, radius, motion, presets, craft pass | 4 |
 | [reference library](../assets/references/README.md) | 30 rendered pages that look designed (landing, editorial, report, product, mobile), each mapped to a composition | 3, 4, 6 (compare the render) |

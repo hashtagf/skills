@@ -41,7 +41,7 @@ const run = (script, a) => {
 if (only.includes('directions')) run('direction_preview.js', ['--sheet', '--out', lib('assets/directions/previews'), ...thai]);
 if (only.includes('brand')) run('backoffice_preview.js', ['--direction', 'all', '--screens', 'overview,records', '--singles', 'all', '--sheet', '--out', lib('assets/directions/previews/product'), ...thai]);
 // --singles is explicit: with --out the generator would otherwise keep every single image
-if (only.includes('backoffice')) run('backoffice_preview.js', ['--sheet', '--singles', 'records,approval', '--out', lib('assets/backoffice/previews'), ...thai]);
+if (only.includes('backoffice')) run('backoffice_preview.js', ['--sheet', '--singles', 'records,approval,overview', '--out', lib('assets/backoffice/previews'), ...thai]);
 if (only.includes('mobile')) run('backoffice_preview.js', ['--mobile', '--sheet', '--singles', 'none', '--out', lib('assets/backoffice/previews'), ...thai]);
 if (only.includes('tablet')) run('backoffice_preview.js', ['--screens', 'records,overview,approval,detail', '--width', '820', '--height', '1366', '--sheet', '--out', lib('assets/backoffice/previews/tablet'), ...thai]);
 if (only.includes('rtl')) run('backoffice_preview.js', ['--screens', 'records,overview,approval', '--rtl', '--sheet', '--out', lib('assets/backoffice/previews/rtl')]);

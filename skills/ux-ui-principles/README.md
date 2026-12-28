@@ -71,7 +71,7 @@
 | `marketing-copy.md` | headline, CTA, proof | หน้า public ต้องมีข้อเสนอที่จริง | แถว Landing (Round A) |
 | `measurement.md` | metric, experiment, design QA | วัดผลหลังปล่อย | โหมด DISCOVER, phase 8 |
 | `mobile-native.md` | iOS/Android conventions | แอปมือถือไม่ใช่เว็บย่อส่วน | แถว phone app |
-| `motion.md` | ระดับ motion, reduced motion | motion ที่มีเหตุผลและปิดได้ | แถว Animation; §3 ข้อ 5 |
+| `motion.md` | ระดับ motion, reduced motion | motion ที่มีเหตุผลและปิดได้ | แถว Animation; §3 ข้อ 4 |
 | `navigation-grouping.md` | จัดกลุ่ม/ลำดับ/ชื่อเมนู | เมนูตามงานของ role | แถว Navigation |
 | `notifications.md` | ช่องทางและโครงข้อความแจ้งเตือน | ส่งให้ถูกช่องทาง ไม่รบกวนเกิน | แถว phone app, email |
 | `other-platforms.md` | kiosk, POS, TV, watch, voice | ข้อจำกัดของแต่ละอุปกรณ์ | แถว Kiosk |
@@ -88,6 +88,7 @@
 | `tailwind.md` | กติกา Tailwind v4 | ใช้ token ไม่ใช่ค่าลอย | เมื่อ stack เป็น Tailwind |
 | `tokens-export.md` | direction → CSS/Tailwind/shadcn token, multi-brand | แปลงการตัดสินใจเป็นโค้ด | แถว Switch look, Multi-brand |
 | `trust-security-privacy.md` | confirmation, masking, audit trail | งาน Critical (เงิน/สิทธิ์/ลบ) | แถว Admin ที่มีเงินหรือสิทธิ์ |
+| `ui-core.md` | หลัก UI 8 ข้อพร้อมตัวเลขชุดเดียว, ลำดับการสร้าง, ตารางแก้ "ถูกแต่ไม่สวย", กฎไหนชนะเมื่อขัดกัน | **เจ้าของ** contrast, hierarchy, whitespace, proximity, alignment, line length, consistency, 60-30-10 | ทุกงานที่มีหน้าตา อ่านก่อนไฟล์ภาพอื่น |
 | `validation.md` | usability test, severity, จัดลำดับปัญหา | จัดลำดับ finding อย่างมีหลักฐาน | AUDIT, phase 8 |
 | `visual-assets.md` | เลือกภาพต่อ section | ภาพจริงแทน clip-art | แถว Landing; §3 ข้อ 4 |
 | `visual-system.md` | A foundations · B composition (รวม tablet) · C ค่าวัดจริง | ค่าตัวเลขด้านภาพที่มีที่มา | แถว Type/spacing, Layout |
@@ -105,7 +106,7 @@
 | `backoffice_preview.js` | render ภาพหน้าหลังบ้านทุก look (`--density compact`, `--thai`, `--mobile`) | ให้ทีมเลือก look จากภาพ | back-office.md 'Choosing density and tone' |
 | `brand.js` | direction เดียว → หน้า public และ product UI ด้วย token ชุดเดียว | กันสองหน้าตาในแบรนด์เดียว | ใช้โดย preview scripts |
 | `build_previews.js` | สร้างภาพ preview ใหม่ทั้งหมด (`--only` ชุดเดียว; `--dry-run` พิมพ์คำสั่งโดยไม่ render) | ภาพไม่ถูก commit (gitignore) | ครั้งแรกหลังติดตั้ง |
-| `check.py` | **ทางเข้าเดียว** ของการตรวจก่อนส่งงาน | ไม่ต้องจำ 7 สคริปต์ | SKILL §3 ข้อ 6 |
+| `check.py` | **ทางเข้าเดียว** ของการตรวจก่อนส่งงาน | ไม่ต้องจำ 7 สคริปต์ | SKILL §3 ข้อ 5 |
 | `code_extract.py` | ถอดภาษาออกแบบจากโค้ดเดิม | หลักฐานสำหรับ DESIGN.md ของ brownfield | brownfield.md |
 | `compositions.js` | layout หน้าแรกสำเร็จรูป | จุดเริ่มที่ไม่ใช่ hero ซ้ำ ๆ | §3 ข้อ 2 |
 | `contrast.py` | คำนวณ contrast จาก token (oklch ได้) | ตรวจคู่สีแทนการเดา | ผ่าน `check.py` |
@@ -115,21 +116,23 @@
 | `direction_recipe.py` | token/ข้อห้าม/component ที่ต้องมีของ direction | แปลง direction เป็นกติกา | §3 ข้อ 2 |
 | `ds_lookup.py` | ค้นคู่มือ 126 design system | หาตัวอย่างจริงก่อนตั้งค่า | design-system-benchmarks.md |
 | `_composition.js` | ตัวตรวจที่รันในหน้าเว็บให้ render_check (contrast, ขนาดตัวอักษร, การจัดวาง) | แยกโค้ดฝั่ง browser ออกจาก render_check.js | ใช้โดย render_check.js |
+| `_principles.js` | วัดหลัก UI 8 ข้อบนหน้าที่ render แล้ว (ok / LOOK / n/a) | ผลตรวจความสวยเบื้องต้นที่ทำซ้ำได้ ไม่ใช่คำตัดสิน | ใช้โดย render_check.js, แสดงใน `check.py --render` |
 | `_color.py` | สูตรสีกลาง: อ่าน hex, luminance, contrast, เลือกสีตัวอักษร | ให้สคริปต์ Python คำนวณสีตรงกัน | ใช้โดย export_tokens, design_md, design_md_check, tweaks_panel |
 | `export_tokens.py` | direction → token ในโค้ด (`--out DIR`; ไม่ใส่ = พิมพ์ออก stdout ไม่เขียนไฟล์; `--print-dark`) | ส่งต่อให้โค้ดโดยไม่พิมพ์มือ | tokens-export.md |
-| `flow_check.js` | เดิน journey จาก steps.json รวม failure path | ตรวจว่างานหลักทำได้จริง | §3 ข้อ 6 |
+| `flow_check.js` | เดิน journey จาก steps.json รวม failure path | ตรวจว่างานหลักทำได้จริง | §3 ข้อ 5 |
 | `fold_check.js` | primary action อยู่เหนือ fold | หน้า public ที่ไม่มี CTA ในจอแรก | ผ่าน `check.py --render` |
 | `look.py` | รายการภาพจากคลัง template ตามประเภทหน้าหรือ tag (รวม `cover`; tag แอปเช่น crm, finance, ai-chat, auth; คำไทยเช่น คาเฟ่, หลังบ้าน, สไลด์, การเงิน ใช้ได้; `--kinds` ดูทั้งหมด) + market study ถ้ามี | ดูของจริงก่อนสร้าง | §3 ข้อ 2 |
 | `_library.py` | อ่านทุกชุดในคลัง template เป็น row รูปแบบเดียว (kind, tags, template/study, take, origin, local) | เพิ่มชุดใหม่ที่เดียว ไม่ต้องแก้ที่อื่น | ภายใน: ใช้โดย `look.py` |
 | `market_fetch.js` | แคปเว็บคู่แข่งในตลาด + เว็บที่ออกแบบดี ตามประเภทธุรกิจ | research ตลาดก่อนเลือก direction | interview Round B |
 | `icons.py` | ค้น/วาง icon จาก Lucide (UI) และ Simple Icons (โลโก้แบรนด์) พร้อมเช็ก contrast และลิขสิทธิ์ | ได้ icon ชุดเดียว ใช้โลโก้แบรนด์ถูกกติกา | iconography.md |
 | `photo_search.py` | ค้นรูปไลเซนส์เปิด (Commons/Openverse) พร้อม credit | ได้รูปจริงโดยไม่ละเมิดลิขสิทธิ์ | ก่อนสร้างหน้า |
-| `placeholders.py` | หา placeholder ที่เหลือ | ห้ามส่งของปลอมเป็นของจริง | §3 ข้อ 6 |
+| `placeholders.py` | หา placeholder ที่เหลือ | ห้ามส่งของปลอมเป็นของจริง | §3 ข้อ 5 |
 | `halftone.py` | ทำรูปฮาล์ฟโทนหมึกเดียวจริงจากรูปถ่าย | สไตล์งานพิมพ์ต้องดูพิมพ์จริง ไม่ใช่ลายจุดโปะทับ | §3 ข้อ 4, visual-assets §2b |
 | `render_check.js` | render หลายขนาด light/dark, overflow, JS error, ชื่อปุ่ม | smoke check ทั่วไปของทุกหน้า | ผ่าน `check.py --render` |
 | `review_report.py` | finding → รายงาน HTML | รีวิวที่ส่งต่อได้ | review-loop.md 'Report format' |
 | `script_check.js` | syntax ของ script และ global ที่ชน window | บั๊กที่ทำให้หน้าเปล่า | ผ่าน `check.py` |
-| `showcase_fetch.py`, `mobbin_fetch.py` | ดึงภาพของคลัง template ชุด local มาเก็บในเครื่อง | ภาพมีลิขสิทธิ์ ไม่ commit | ครั้งแรกถ้าต้องการ (ดู `assets/LIBRARY.md`) |
+| `showcase_fetch.py` | ดึงภาพ showcase ของคลัง template มาเก็บในเครื่อง | ภาพมีลิขสิทธิ์ ไม่ commit | ครั้งแรกถ้าต้องการ (ดู `assets/LIBRARY.md`) |
+| `mobbin_fetch.py` | ดึงภาพของคลัง template ชุด local มาเก็บในเครื่อง | ภาพมีลิขสิทธิ์ ไม่ commit | ครั้งแรกถ้าต้องการ (ดู `assets/LIBRARY.md`) |
 | `slop_check.py` | สแกนหน้าตา template แบบ static | จับ device ที่ทำให้ดูเป็น AI | ผ่าน `check.py` |
 | `state_check.py` | หา marker ของ state แบบ static | รู้ว่า state ไหนยังไม่ได้ทำ | ผ่าน `check.py` |
 | `tweaks_panel.py` | แผงปรับค่าสดระหว่างรีวิว | ปรับกับผู้ใช้แบบเห็นผลทันที | review session |

@@ -12,7 +12,8 @@ module.exports = async function composition({ w, first }) {
   const pinned = e => { for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'sticky' || ps === 'fixed') return true; } return false; };
   const abs = b => ({ l: b.left, r: b.right, t: b.top + scrollY, b: b.bottom + scrollY, w: b.width, h: b.height });
   const words = s => (s || '').trim().split(/\s+/).filter(Boolean).length + ((s || '').match(/[฀-๿]{4}/g) || []).length / 2;
-  const app = !!document.querySelector('aside, [class*=sidebar], [class*=side-nav], [data-app-shell]');
+  const app = !!document.querySelector('aside, [class*=sidebar], [class*=side-nav], [data-app-shell]')
+    || /noindex/i.test((document.querySelector('meta[name=robots]') || {}).content || ''); // same signal as check.py
   const desk = w >= 1024;
   const ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim().length > 1);
   const texts = [...document.querySelectorAll('body *')].filter(e => !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION)$/.test(e.tagName) && ownText(e) && vis(e) && !pinned(e));

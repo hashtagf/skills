@@ -35,6 +35,8 @@
  * tables with different row heights (mixed density), mostly centred text,
  * > 9 font sizes, side-scrolling rows, difference-blend text, fonts not loaded, a page that barely
  * moves or uses one animation for every block, and a dev server (HMR) target.
+ * Principles (_principles.js, references/ui-core.md): the eight UI principles measured at desktop and phone width,
+ * one summary line per viewport (ok / LOOK / n/a) plus the reason for each LOOK. Prompts to inspect, never failures.
  * --toggle "<selector>" clicks a language/theme switch after the first pass and
  * repeats every viewport (screenshots prefixed alt-), so both states are checked.
  * --zoom also renders at 320px width (approximates 400% zoom reflow
@@ -81,6 +83,7 @@ const a = A.parse(process.argv.slice(2), {
 const doctor = a.has('--doctor');
 const pw = require('./_pw');
 const composition = require('./_composition');
+const principles = require('./_principles');
 const color = require('./_color');
 const arg0 = a._[0];
 let target = doctor ? null : pw.target(arg0);
@@ -294,7 +297,11 @@ A.main(async () => {
           if (e.closest('[aria-hidden="true"],[hidden]') || !shown(e) || pinned(e)) return false; // sticky/fixed: full-page shot artefact
           if (!(e.innerText || '').trim()) return false;
           return [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim().length > 1);
-        }).map(e => ({ e, r: e.getBoundingClientRect() })).filter(x => x.r.width > 8 && x.r.height > 8 && x.r.bottom > 0 && x.r.top < innerHeight * 12);
+        }).map(e => { // only the part a scroll pane shows: text scrolled under a pane's footer is not a collision
+          let { left, right, top, bottom } = e.getBoundingClientRect();
+          for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)) { const q = p.getBoundingClientRect(); left = Math.max(left, q.left); right = Math.min(right, q.right); top = Math.max(top, q.top); bottom = Math.min(bottom, q.bottom); }
+          return { e, r: { left, right, top, bottom, width: right - left, height: bottom - top } };
+        }).filter(x => x.r.width > 8 && x.r.height > 8 && x.r.bottom > 0 && x.r.top < innerHeight * 12);
         for (let i = 0; i < boxes.length && overlap.length < 3; i++) {
           for (let j = i + 1; j < boxes.length && overlap.length < 3; j++) {
             const a = boxes[i], b = boxes[j];
@@ -326,7 +333,7 @@ A.main(async () => {
         const sel = e => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.className && typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}`;
         const decoOver = [];
         const area = innerWidth * innerHeight;
-        const decos = [...document.querySelectorAll('body *')].filter(e => { const st = getComputedStyle(e); if (!/absolute|fixed/.test(st.position) || st.opacity === '0' || !shown(e)) return false; const b = e.getBoundingClientRect(); return b.width > 4 && b.height > 4 && b.width * b.height < area * 0.25; });
+        const decos = [...document.querySelectorAll('body *')].filter(e => { const st = getComputedStyle(e); if (!/absolute|fixed/.test(st.position) || st.opacity === '0' || !shown(e)) return false; const b = e.getBoundingClientRect(); if (st.position === 'fixed' && b.width >= 300 && (b.bottom >= innerHeight - 2 || b.top <= 2) && document.documentElement.scrollHeight > innerHeight + b.height) return false; /* docked bar: content scrolls clear of it */ return b.width > 4 && b.height > 4 && b.width * b.height < area * 0.25; });
         if (decos.length) {
           const texts = [...document.querySelectorAll('h1,h2,h3,p,button,a')].filter(t => shown(t) && (t.innerText || '').trim());
           for (const d of decos) {
@@ -368,6 +375,7 @@ A.main(async () => {
       if (w >= 1024) compFirst = false;
       const ownNotes = r.notes.length;
       r.notes.push(...comp.notes);
+      const eight = (w >= 1024 || w <= 480) ? await page.evaluate(principles, { compNotes: comp.notes }) : [];
       const file = path.join(out, `${prefix}${scheme}-${w}.png`);
       // Viewport shots are the first screen: scroll to top instantly (smooth scroll would still be moving).
       if (!fullPage) await page.evaluate(() => new Promise(r => { scrollTo({ top: 0, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(r)); }));
@@ -398,15 +406,20 @@ A.main(async () => {
       const where = `${prefix}${scheme} ${w}px`;
       issues.forEach((m, k) => R.add('fail', rules[k], m, where));
       r.notes.forEach((m, k) => R.add('note', k >= ownNotes ? 'composition' : /^Thai word split/.test(m) ? 'thai-word-split' : 'heading-wrap', m, where));
+      eight.filter(x => x.state === 'LOOK').forEach(x => R.add('note', 'principle', `${x.n} ${x.name}: ${x.why}`, where));
       if (cut) {
         const m = `reveal scroll stopped at ${cut.y}px of ${cut.h}px (--scroll-budget ${scrollBudget}ms); reveal-on-scroll content below may stay hidden`;
         R.add('note', 'scroll-budget', m, where); r.notes.push(m);
       }
       R.artifact('screenshots', file);
-      viewports.push({ pass: prefix ? 'alt' : 'default', scheme, width: w, lang: r.lang || null, result: issues.length ? 'FAIL' : 'PASS', problems: issues.length, notes: r.notes.length, screenshot: file });
+      viewports.push({ pass: prefix ? 'alt' : 'default', scheme, width: w, lang: r.lang || null, result: issues.length ? 'FAIL' : 'PASS', problems: issues.length, notes: r.notes.length, principles: eight, screenshot: file });
       console.log(`${issues.length ? 'FAIL' : 'PASS'}  ${prefix}${scheme} ${w}px${r.lang ? ' [' + r.lang + ']' : ''}  → ${file}`);
       issues.forEach(i => console.log('   - ' + i));
       r.notes.forEach(i => console.log('   · note: ' + i));
+      if (eight.length) {
+        console.log(`   principles ${prefix}${scheme} ${w}: ` + eight.map(x => `${x.n} ${x.name} ${x.state}`).join(' · '));
+        eight.filter(x => x.state === 'LOOK').forEach(x => console.log(`   principles LOOK ${w}: ${x.n} ${x.name}: ${x.why}`));
+      }
     }
   }
   }

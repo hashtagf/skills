@@ -231,6 +231,12 @@ def main(argv):
                 emit("NOT RUN", name, [out], out); continue
             status, shown = result_of(name, code, out)
             emit(status, name, shown)
+            if name == "render":                 # the eight UI principles: prompts to inspect, never a failure
+                eight = [l.strip() for l in out.splitlines() if l.strip().startswith("principles ")]
+                if eight:
+                    entry["principles"] = eight
+                    for line in eight:
+                        say(f"           {line[:240]}")
     if a.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     return 2 if bad_input else 1 if failed else 3 if not_run else 0

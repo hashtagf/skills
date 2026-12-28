@@ -16,7 +16,7 @@ change only what that verb covers, and check its result.
 | audit | Technical quality unknown | Nothing — run `render_check.js`, `contrast.py --css`, `slop_check.py`, state and perf checks | Pass / fail / not tested per check |
 | polish | Near done | Alignment, spacing rhythm, icon weight, borders, optical alignment | Side-by-side render shows no regressions |
 | bolder | Page reads flat / generic | Stronger focal point, scale contrast, one brand move | Focal point identifiable in 1 s |
-| quieter | Too loud, too many effects | Remove shadows/gradients/colors; signal budget ≤ 2 per element | Fewer competing signals, hierarchy intact |
+| quieter | Too loud, too many effects | Remove shadows/gradients/colors; one value and at most one status per small element | Fewer competing signals, hierarchy intact |
 | distill | Dense, confusing | Cut or defer elements, progressive disclosure | Main task needs the same or fewer steps; nothing required was hidden |
 | typeset | Weak type hierarchy | Scale, weight, leading, measure, Thai line-height | Headings vs body distinct; line length 60–75 ch (Latin; [visual system](visual-system.md) Part A) |
 | layout | Proportions off | Grid, composition, spacing steps | Edges align; related items grouped |

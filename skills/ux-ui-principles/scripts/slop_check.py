@@ -424,7 +424,7 @@ def check(path):
     shell = any(n.tag == "aside" or "sidebar" in n.cls() for n in nodes)
     hero = [n.cls() for n in nodes if any(k in ("hero", "jumbotron", "banner-hero") for k in n.cls())]
     if shell and hero:
-        add("flag", "hero-in-app", "decorative hero inside an app shell (sidebar present); an operational screen opens on its task; a hero is allowed only as the first-run state (app-screen-rules.md §8)", [" ".join(sorted(x)) for x in hero])
+        add("flag", "hero-in-app", "decorative hero inside an app shell (sidebar present); an operational screen opens on its task (a customer app that leads with their own object, ui-core.md §3c, may waive this); a hero is allowed only as the first-run state (app-screen-rules.md §8)", [" ".join(sorted(x)) for x in hero])
     finish_checks(add, html, css, js, rules, nodes, text, sharp_intent(t, html, base))
     more_checks(add, html, css, rules, nodes, text, declared_posture(t, html, base))
     return out

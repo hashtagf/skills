@@ -12,7 +12,7 @@ a page.
 | Surface | Visitor's success | Rules that change |
 |---|---|---|
 | **Persuade** (landing, campaign, pricing) | Decides and acts | Scale, one idea per screen, real pictures, no filler; ornaments (eyebrows, tracked caps, gradients, glow) off |
-| **Operate** (admin, dashboard, settings, inbox; a surface, not a workflow mode) | Finishes a task | Density, scanability, quiet borders and small labels allowed; accent only for state that needs attention |
+| **Operate** (admin, dashboard, settings, inbox; a surface, not a workflow mode) | Finishes a task | Density, scanability, quiet borders and small labels allowed; accent for the primary action, selection and data; richness minimum in [UI core](ui-core.md) §3b |
 | **Read** (docs, articles, changelog) | Understands | Structure and measure first |
 | **Experience** (portfolio, gallery) | Is inside the work | The artifact leads; the interface recedes |
 
@@ -60,8 +60,8 @@ primary action are all visible, with the slot not above the headline.
 - **No pictures yet:** a flat `data-slot` field in a *neutral* token
   (`--paper-3`), labelled for assistive tech (`role="img" aria-label="Space for
   the team photo"`), with a one-line script that swaps in a real image later.
-  A large accent-colour fill as a stand-in breaks the restrained posture's "accent ≤ 5% of viewport"
-  ([color palette](color-palette.md) "Colour posture"); reserve accent for actions and state.
+  A large accent-colour fill as a stand-in breaks the accent budget
+  ([UI core](ui-core.md) §1 row 8); reserve accent for actions and state.
 - **No numbers yet:** show `—` in stat tiles. Never fill them to look busy.
 - **Sample rows:** name them "Sample Person A", use `example.com` / `.example`
   addresses and add a visible "Sample data for illustration" line.

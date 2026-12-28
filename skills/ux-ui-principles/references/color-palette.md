@@ -46,12 +46,15 @@ Rules:
 
 ## Colour posture — declare one before code
 
+Proportions are owned by [UI core](ui-core.md) §1 row 8 (60-30-10). The posture says which colour
+holds the 60 and the 30; the accent stays ≤ 10 % in all of them.
+
 | Posture | Rule |
 |---|---|
-| Restrained (default) | Accent ≤ 5 % of any viewport |
-| Committed | One colour on 30–60 % of the surface via a field/paper token; the accent stays a signal |
-| Full palette | 3–4 named roles, each with a job |
-| Drenched | The surface is the colour |
+| Restrained (default) | Neutral 60, a second neutral tone or picture 30, accent usually 3–5 % |
+| Committed | One brand colour holds the 30 (or the 60) as a field; the accent is a different tone |
+| Full palette | 3–4 named roles share the 30, each with a job |
+| Drenched | The brand colour is the 60; ink and one light tone carry the rest |
 
 A declared surface colour is not accent footprint; undeclared sprawl is. Record the
 posture in DESIGN.md.
@@ -67,8 +70,6 @@ posture in DESIGN.md.
 - Prepare an accent-soft tint for selected rows and highlights that still keeps
   text at 4.5:1.
 
-- **Budget.** About 60 % neutral ground, 30 % secondary tone, ≤10 % accent. Grey builds
-  structure; colour carries meaning.
 - **Palette against the subject.** A palette is proportions (ground, ink, accent, fields)
   as much as hues. If the hues fight the subject's material, swap once. If the subject
   has unmistakable colours of its own, keep the proportions, take the hues from the
@@ -114,8 +115,8 @@ Contrast makes a palette legible; these make it attractive. Work in **OKLCH**
    - analogous (natural, premium) — accent within 30–60° of H;
    - complementary pop (playful, bold) — accent 150–210° from H, used on 1–3 elements.
    At most **2 saturated hues** in UI chrome; more colour belongs in imagery.
-4. **Proportion 70 / 20 / 10:** ground + surfaces / ink + neutrals / accent.
-   If the accent covers more than a tenth of the first screen, it stops leading.
+4. **Proportion:** 60-30-10 ([UI core](ui-core.md) §1). A palette with no second tone is the usual
+   reason a correct page looks unfinished.
 5. **Warm or cool, not both.** Neutrals, shadows and imagery share one temperature.
 6. **Dark is not inverted light.** Ground L .08–.18 tinted (never #000),
    surface +.04 L, accent lifted to L .70–.80 and slightly less chroma,

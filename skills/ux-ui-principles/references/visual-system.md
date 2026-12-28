@@ -1,11 +1,9 @@
 # Visual system — foundations, composition and measured values
 
-One file for how a screen is built to look right: tokens, type, space and theming (Part A),
-hierarchy, responsive and mobile composition, Thai text (Part B), and the measured values from
-designed sites with presets and the craft pass (Part C). It replaces visual-system.md,
-visual-system.md and visual-system.md; Part C keeps the old section numbers, so
-"visual benchmarks §13" means Part C §13. What to avoid and how to critique a render:
-[design quality](design-quality.md). What picture goes where: [visual assets](visual-assets.md).
+Tokens, type, space and theming (Part A), responsive and Thai composition (Part B), measured
+values from designed sites with presets (Part C; "§N" elsewhere means Part C §N). The eight
+principles and their numbers are owned by [UI core](ui-core.md): read that first, and come here for
+detail. What to avoid: [design quality](design-quality.md). Pictures: [visual assets](visual-assets.md).
 
 ## Part A — Foundations (tokens, type, space, layout, motion)
 
@@ -62,8 +60,8 @@ Record which categories are deferred or N/A for the current scope.
   nothing below 12. WCAG sets no text-size floor; this is a project default.
 - **Composed styles:** `display`, `h1`–`h4`, `body-lg/md/sm`, `label-md/sm`,
   `caption`, `numeric` (tabular figures), `code`. Screens use styles, not raw sizes.
-- **Line height:** headings ~1.25–1.3 (Latin display ≥48px is set tighter, 0.85–1.15 — see [visual-system.md](visual-system.md) §1); body ~1.5; Thai body 1.55–1.7, and ≤1.35 is a defect (rules below) —
-  verify stacked tone marks and vowels with real fonts and zoom (see [visual-system.md](visual-system.md#thai-and-mixed-language-interfaces)).
+- **Line height:** headings ~1.25–1.3 (Latin display ≥48px is set tighter, 0.85–1.15: Part C §1); body ~1.5; Thai body 1.55–1.7, and ≤1.35 is a defect (rules below) —
+  verify stacked tone marks and vowels with real fonts and zoom ("Thai and mixed-language interfaces" below).
 - **Letter spacing:** only for Latin uppercase labels; don't track Thai by default.
 - **Numbers:** tabular figures in tables, amounts and timers.
 
@@ -94,7 +92,7 @@ Rules:
   so a toggle does not leave Latin metrics on Thai text. `slop_check.py` skips
   `:lang`/`[lang]` rules, so this pair does not count toward its two-typeface flag.
 - Thai display: `letter-spacing: 0`, line-height 1.15–1.25 (Latin display: the 0.85–1.15 range above,
-  by size band in [visual-system.md](visual-system.md) §1); body 1.55–1.7. Never track or uppercase Thai.
+  by size band in Part C §1); body 1.55–1.7. Never track or uppercase Thai.
 - Thai has no spaces between words, so a narrow heading breaks in the middle of
   a word. Wrap phrases that must stay together in an inline-block chunk
   (`<span class="nb">…</span>` with `display:inline-block`) with a real space
@@ -107,8 +105,7 @@ Rules:
 
 ### Spacing and layout
 
-- One spacing scale for everything; larger gaps between sections than inside
-  groups so grouping reads by proximity. [S30]
+- One spacing scale for everything; gap bands and proximity: [UI core](ui-core.md) §1. [S30]
 - **Layout grid:** define columns and gutters per breakpoint (e.g. 4/8/12
   columns), page max width, and side gutters (≥16 px on phones).
 - **Content widths (owner of the measure):** reading text 60–75 characters, ~65ch default (Latin);
@@ -132,10 +129,9 @@ Density is how much content one view holds. Two separate questions:
   always available; compact is an opt-in the user switches, for data-heavy views
   (tables, resource lists, dashboards). Apply one density to the whole app, not
   page by page; a component may offer its own compact prop (a table's row size).
-  **Row and control heights: comfortable 48px, compact 36px** (Part A row 12);
-  two levels by default. A third level (expanded) is optional for back-office
-  roles ([back-office.md](back-office.md)); never go below 36px for rows or invent
-  in-between steps without a measured need. Admins may not switch everyone to compact;
+  **Row heights: comfortable 48px, compact 36px** (Part A row 12); two levels, never
+  below 36px. A chosen back-office look sets its own pair in `assets/backoffice/styles.json`
+  and that pair wins ([back-office.md](back-office.md)). Admins may not switch everyone to compact;
   it stays the user's choice.
   Compact shrinks component height and inner/outer spacing; type scale,
   padding alignment and the touch-target floor ([accessibility.md](accessibility.md))
@@ -168,34 +164,12 @@ Density is how much content one view holds. Two separate questions:
 - Controls get their own tokens (`--control-bg`, `--control-border`, `--control-focus`);
   never reuse surface tokens for inputs, selects and checkboxes.
 
-### Motion
-
-- Motion explains change: where something came from, what updated, what opened.
-- Durations, easing and token names: [motion.md](motion.md) §2.
-- One named set of animations (spin, skeleton shimmer or pulse, enter/exit,
-  slide from edge); no ad-hoc animations per screen.
-- Reduced motion and the 5 s pause rule: [motion.md](motion.md) §4. [S16] [S92]
-- Full guidance (levels, types, choreography, spec, checks): [motion](motion.md).
-
 ### Theming
 
 - Themes (light/dark, brand variants, high contrast) redefine semantic tokens only.
 - Every theme is checked: contrast pairs, focus visibility, charts, images.
 - Forced-colors / high-contrast modes drop backgrounds and shadows; state must
   survive as borders, outlines or text.
-
-### Foundations checklist
-
-1. Token layers defined; screens use semantic tokens only.
-2. Type scale and composed styles exist; Thai rendering checked.
-3. Spacing scale used everywhere; no one-off values without a note.
-4. Control heights, icon sizes and radii assigned by component class.
-5. Elevation ladder and layering order defined.
-6. Breakpoints and grid defined from content; reflow checked at 320 px.
-7. Focus ring contract defined and visible on every surface.
-8. Motion set defined with reduced-motion behavior.
-9. Every theme passes contrast checks ([color-palette.md](color-palette.md)).
-10. Decisions recorded in the design context.
 
 ## Part B — Composition and localization
 
@@ -206,56 +180,17 @@ includes it.
 
 ### Hierarchy and grouping
 
-Start with content order and relationships. Give the critical task a readable
-sequence: purpose, decision information, action, feedback, then supporting
-detail. Use size, weight, contrast, spacing, and position to express priority;
-use emphasis deliberately rather than making everything larger or putting
-everything in cards. A decorative card around every element can obscure the
-real relationships. [S23]
+Focal point, levels, gaps and grouping: [UI core](ui-core.md) §1–2. [S23] Two checks belong here:
+visual order agrees with DOM and keyboard order, and primary and destructive actions stay
+distinguishable without colour. A dense operations table and a focused onboarding screen need
+different space; reuse the project's scale rather than forcing a new one.
 
-Nearby elements are read as related; common containers strengthen grouping.
-Keep visual grouping consistent with semantic grouping. Use a consistent
-alignment system and spacing relationships: related controls belong closer
-together than unrelated sections. Reuse the project's tokens, grid and scale; a
-4px or 8px scale is a project convention, not evidence that another scale is
-unusable, so do not force a new base-4 system onto a working design merely to
-follow a rule.
+### Realistic content
 
-Judge empty space by whether it clarifies relationships and scanning. A dense
-operations table and a focused onboarding screen have different needs. Neither
-"more whitespace" nor "less scrolling" is a universal goal.
-
-Project checks:
-- Can a new user identify the page purpose and next action without reading all copy?
-- Does prominence match task importance rather than marketing preference?
-- Do headings, labels, hints, and controls form understandable groups?
-- Does visual reading order agree with DOM and keyboard order?
-- Are destructive and primary actions distinguishable without color alone?
-
-These questions are inspection prompts, not proof of user comprehension.
-
-### Typography and content
-
-Use a small set of text roles: title, section heading, body, label, hint/supporting
-text, numerical data. Prefer a few coherent roles over arbitrary sizes in each
-component. Use tabular numerals where repeated numerical comparison benefits
-from alignment.
-
-Choose font size, weight, line-height and line length using realistic content,
-language, viewport and font metrics. Body size around 16 CSS px and generous
-line-height can be starting recommendations; WCAG has no universal 16px floor.
-Avoid thin small text, low-contrast secondary information and truncated critical
-labels. Check loaded fonts and fallback fonts. Line length and density: "Content
-widths" and "Density" above; microcopy length caps: [content-design.md](content-design.md).
-
-Test realistic content: long names and titles, wrapped labels, unbroken
-identifiers, missing/empty values, translated text, and user-entered strings.
-Truncation needs a usable path to the complete value; a hover tooltip alone
-excludes touch and keyboard users.
-
-Write action labels that predict an effect. Distinguish "Save draft", "Submit",
-and "Publish" when these are separate operations. Avoid internal error codes as
-the sole explanation of a recoverable problem.
+Test long names and titles, wrapped labels, unbroken identifiers, missing values, translated text
+and user-entered strings. Truncation needs a usable path to the full value; a hover tooltip alone
+excludes touch and keyboard users. Check that the real fonts loaded. Action labels and copy length:
+[content-design.md](content-design.md).
 
 ### Thai and mixed-language interfaces
 
@@ -274,20 +209,6 @@ Test Thai/Latin names, long addresses, dates, currency, phone formats and search
 Choose Buddhist/Gregorian calendar display and storage rules explicitly from
 product needs; label them clearly rather than assuming the locale decides all
 business rules. Preserve original user input where normalization changes meaning.
-
-### Color and surface roles
-
-Use semantic roles for action, selection, status (success, warning, error),
-emphasis, surface, text, and borders. Do not reuse a warning color as decoration
-where it confuses the status meaning. Keep text or shape cues alongside status
-color: red/green, saturation and icons without text are insufficient for
-critical state distinctions. Verify the actual foreground and background
-combinations in each relevant theme and state. Contrast and text override checks
-are in [accessibility.md](accessibility.md).
-
-Borders, elevation, and containers should communicate grouping or layering.
-Avoid stacking shadows and backgrounds merely to make a page look finished.
-Do not flatten meaningful controls until their affordance disappears.
 
 ### Responsive transformation
 
@@ -321,8 +242,8 @@ remove required information or recovery actions to make the layout fit.
 |---|---|
 | Gutters | 16–20px side padding; nothing touches the edge except full-bleed images |
 | Header | Logo + one primary action or a menu button; ≤ 56–64px tall; menu opens as a full-height sheet with large targets, not a squeezed desktop bar |
-| Hero | Headline `clamp()` ≈ 32–40px (Thai 28–36px, line-height per [visual-system.md](visual-system.md)), ≤ 2 lines at every width (Thai ≤ 3/4: [visual-system.md](visual-system.md) "Headline length"); supporting line ≤ 3 lines; primary CTA visible in the first screen, full-width or ≥ 48px tall; the visual goes **after** the text or is cropped to a purposeful detail |
-| Type | Body ≥ 16px (inputs ≥ 16px or iOS zooms), meta ≥ 13px (minimum text size: [visual-system.md](visual-system.md)); display sizes scale down, body does not |
+| Hero | Headline `clamp()` ≈ 32–40px (Thai 28–36px, line-height 1.15–1.25), ≤ 2 lines (Thai ≤ 4: Part A "Headline length"); supporting line ≤ 3 lines; primary CTA visible in the first screen, full-width or ≥ 48px tall; the visual goes **after** the text or is cropped to a purposeful detail |
+| Type | Body ≥ 16px (inputs ≥ 16px or iOS zooms), meta ≥ 13px (Part A "Minimum text size"); display sizes scale down, body does not |
 | Sections | Vertical padding 48–72px (desktop 96–160px); one column; neighbouring sections still vary (image/text order, full-bleed band) |
 | Grids | 3–4 card rows → stacked list or a horizontal scroller with a visible peek of the next card; never 2 tiny columns of text |
 | Tables / comparison | Becomes cards per row or a scroll container with the first column sticky (keep rows when row comparison is the task, see Responsive transformation); pricing tiers stack with the recommended one first |
@@ -335,94 +256,29 @@ Check at 390px and 320px (`render_check.js --zoom`), then look at the phone
 screenshot as its own design: one focal point per screen, clear reading order,
 the action reachable with the thumb.
 
-### Charts and evidence
+### Layout stability
 
-Choose a chart from the question: trend, category comparison, distribution, or
-relationship. Show meaningful units and time range. Label missing, estimated,
-or stale values instead of treating them as zero. Make axis changes and truncated
-scales clear when they alter interpretation.
-
-Provide an accessible way to obtain the same information, such as an appropriately
-structured table or textual interpretation. A decorative chart must not invent
-business data. Color should support comparison, not be its only carrier.
-
-### Motion and layout stability
-
-Motion rules live in [motion.md](motion.md). Layout stability: reserve space for
-asynchronously loaded media and avoid moving a target just as the user activates it.
-
-### Aesthetic quality
-
-Coherent rhythm, alignment, density and restrained decoration support reading.
-Brand expression may vary widely. Explain an aesthetic choice as a proposal
-and evaluate it with users when consequential; do not claim a favorite style,
-font pairing or palette is a universal principle.
-
-### Review questions
-
-- Can the intended actor find the task, its prerequisites, and the next action?
-- Do typography and spacing express consistent roles and relationships?
-- Does realistic content survive narrow widths, zoom, and localization?
-- Do charts and statuses communicate actual data without hiding uncertainty?
-- Does distinctive styling support the product rather than obscure its controls?
-
-Record a concrete location and consequence for a finding. "Looks bland" or
-"needs more whitespace" is insufficient without describing the task it harms.
+Reserve space for asynchronously loaded media; never move a target as the user activates it.
+Motion rules: [motion.md](motion.md).
 
 ### Page rhythm and flourish (from the OpenDesign template study)
 
 - Section types alternate: never two stat rows, two feature triplets or two quote blocks in a row; break a run with a different composition.
 - One decisive flourish per page (a pull quote, a striking stat, a real photograph, one hero micro-motion), not three.
 - One image style per page: do not mix square headshots, widescreen product shots and vertical phone mockups.
-- Accent color: the solid fill (primary CTA) once per view, with a nav CTA outlined or demoted; other uses stay small (link, focus ring, one true-fact label). A third strong use is demoted to ink or muted.
+- The solid accent fill (primary CTA) appears once per view; a nav CTA is outlined. Budget: [UI core](ui-core.md) §1 row 8.
 - Replace one generic feature cell with something specific to the product (a screenshot, a real example, a sample of the output).
 
 ## Part C — Measured craft values (benchmarks)
 
-Numbers for the visual decisions that make a correct UI look designed: type
-metrics, tone, spacing rhythm, radius, elevation, motion and content realism.
-Read with [design-quality.md](design-quality.md) (focal point, containers, signal
-budget, feedback diagnosis) and [design-quality.md](design-quality.md) (idea
-sentence, competitor test, template devices, render critique). This file gives
-the **values**; those files decide **what** to show and **why**.
+Observed practice, not standards: 35 live product and Thai sites and 18 curated sites (computed
+styles), 32 gallery projects (screenshots, estimated) and 19 templates, 2026-11-04; tables in
+[evidence](../assets/evidence.md). An existing design system wins. Use the values to fill gaps.
+Baseline craft (§1–§5) always applies; signature moves (§6) are limited to one per page.
 
-An existing design system wins. Use these values to fill gaps, critique, or
-start a project that has none. They describe observed practice, not standards.
-
-Contents: §1 Typography · §2 Color and tone · §3 Space and rhythm ·
-§4 Radius, borders, elevation · §5 Component metrics · §6 Composition (hero
-patterns, signature moves, current template look, section order) · §7 Motion ·
-§8 Content realism · §9 Thai · §10 Gallery vs shippable · §11 Plain-UI tells ·
-§12 Presets · §13 Craft pass · Credits.
-
-### Evidence base (2026-11-04)
-
-| Corpus | N | Method | Detail |
-|---|---|---|---|
-| Live product, brand, docs and Thai sites | 35 | Computed styles via script, 1456px, logged out | [site-measurements](../assets/evidence.md) |
-| curated.design live sites | 18 | Computed styles + 12 screenshots | [gallery-study](../assets/evidence.md) |
-| Dribbble trending web-design shots | 18 | Opened each shot, screenshot review (images; values estimated) | [gallery-study](../assets/evidence.md) |
-| Behance featured web-design projects | 14 | Opened each case study; 3 live sites measured | [gallery-study](../assets/evidence.md) |
-| 21st.dev community website templates | 19 | Live previews measured + 1–3 screenshots each | [gallery-study](../assets/evidence.md) |
-| elayadesign/ai-design-skills (MIT) | 2 skills | Rule review; adapted where evidence agrees | Credits below |
-
-Measured values (live CSS) outrank estimated ones (shots). Gallery work is
-optimised to be looked at, not used; see §10 before copying from it.
-
-### How this fits the "avoid the generic look" rules
-
-[design-quality.md](design-quality.md) lists template devices: eyebrows, mono
-labels, two-tone or italic headline words, hairlines everywhere, dark +
-neon accent, cream + serif + terracotta. The galleries show these devices
-**everywhere** — which is exactly why they read as template when used by default.
-
-Resolve it this way:
-
-- **Baseline craft** (§1–§5: type metrics, tone steps, gap bands, radius
-  discipline, restrained elevation) is never a template device. Apply it always.
-- **Signature moves** (§6 list) are allowed **one per page**, only when the idea
-  sentence or the subject justifies it. Two or more = template look.
-- The palette and imagery come from the subject, not from the presets in §12.
+Contents: §1 Typography · §2 Color and tone · §3 Space and rhythm · §4 Radius, borders, elevation ·
+§5 Component metrics · §6 Composition · §7 Motion · §8 Content realism · §9 Thai · §10 Gallery vs
+shippable · §11 Plain-UI tells · §12 Presets · §13 Craft pass · Credits.
 
 ### 1. Typography
 
@@ -438,11 +294,11 @@ foundry grotesks (Suisse, Söhne, ABC Diatype, Neue Montreal, Switzer, Die
 Grotesk); Geist is the common free choice. Inter at a variable weight like
 550–580 (Inflight) or Inter Display for headings avoids the default look.
 
-**Display weight.** 400–500 on 12/18 curated sites; Stripe 300, Vercel 400,
+**Display weight (Latin; Thai needs 600–700, [UI core](ui-core.md) §1).** 400–500 on 12/18 curated sites; Stripe 300, Vercel 400,
 Linear 510, Figma 400, Ramp 400, Attio 600. 700 on a headline ≥48px appeared on
 **zero** curated sites. Labels and buttons 500–550.
 
-**Scale ratio (display ÷ body), choose by intent:**
+**Scale ratio (display ÷ body), as observed; targets are in [UI core](ui-core.md) §1:**
 
 | Intent | Ratio | Typical display |
 |---|---|---|
@@ -474,13 +330,8 @@ at 0 to +0.01em; uppercase labels and caps serif display go **positive**
 24–40px 1.2–1.3; display 48–64px 1.0–1.15; display ≥80px 0.85–1.0. The default
 1.5 on a 64px headline is the most common amateur tell.
 
-**Named text styles.** Every text element uses a named style, never a loose
-size + weight. A workable set (adapted from elayadesign): `heading-1…6`,
-`title-1…5` (card/list/nav titles, weight 500), `body-1…6` (16 and 14px at
-600/500/400), `button-lg/md/sm`, `caption-1…5` (12–14px meta). Sizes snap to
-one scale (steps and how many are used: [visual-system.md](visual-system.md) Typography;
-marketing extends upward, e.g. 48, 60, 72, 96, 128); new
-styles extend a group (`body-7`) rather than inventing a size.
+**Named text styles.** Every text element uses a named style (`heading`, `title`, `body`, `button`,
+`caption`), never a loose size + weight; new styles extend a group rather than inventing a size.
 
 **Line breaks.** `text-wrap: balance` on headings, `text-wrap: pretty` on body,
 so no single word sits alone on the last line. Hero heading and subline max
@@ -499,10 +350,9 @@ width ([design-quality.md](design-quality.md) §5).
 - **Three text tones.** Primary, secondary (~45–55% L, or ink at 45–60% alpha),
   tertiary meta. 7/18 curated sites use **ink alpha** for secondary text, which
   keeps the hue consistent across surfaces. Verify secondary/tertiary contrast.
-- **One accent, ≤2 strong uses per viewport** (rule: [visual-system.md](visual-system.md)). 14/18 Dribbble, 11/14 Behance,
-  6/18 curated with exactly one saturated accent; on ~¼ of measured sites the
-  primary button is ink, not brand color. Accent goes to the action and one
-  data highlight (a grey chart with one accent bar).
+- **One accent:** 14/18 Dribbble, 11/14 Behance, 6/18 curated sites use exactly one saturated
+  accent; on about a quarter of measured sites the primary button is ink, not brand colour.
+  Budget: [UI core](ui-core.md) §1 row 8.
 - **Color from imagery.** Full color lives in photography, 3D or illustration,
   not UI chrome; sample the accent from the hero image when the brand has none.
 - **Body in full ink.** Running text ≈7:1 or more at 16–20px; muted ink only for
@@ -517,11 +367,9 @@ width ([design-quality.md](design-quality.md) §5).
 
 ### 3. Space and rhythm
 
-- **Closed spacing scale:** the scale in [visual-system.md](visual-system.md), plus 96, 128, 160
-  for marketing sections. Snap stray values to the nearest step.
-- **Three gap bands, each ≈2–3× the previous:** inside a component 4–12 · between
-  related groups 24–48 · between page sections 48–72 mobile, 96–160 desktop (Linear 128, Attio 152,
-  Notion 96, Figma 80). 8px is the most frequent gap on nearly every site.
+- **Closed spacing scale:** Part A plus 96, 128, 160 for marketing sections. Gap bands:
+  [UI core](ui-core.md) §1 row 3 (observed section gaps: Linear 128, Attio 152, Notion 96, Figma 80;
+  8px is the most frequent gap on nearly every site).
 - **Airy sections, tight clusters.** The contrast between generous section
   padding and dense 8–12px meta clusters is what reads as designed (Dribbble).
 - **Containers:** page chrome 1200–1440px; prose 680–800px (≈ the 60–75ch measure in Part A); docs sidebar 240–300px.
@@ -605,17 +453,6 @@ they are Reflex rules, so one needs the waiver line from
 - radical restraint (one weight or one size across the site; small type in a corner)
 - deliberate asymmetry once (offset column, 1-wide + 2-narrow split, index rail)
 
-**Current template look (2026 SaaS kits, seen near-identically on 5/19 templates)** —
-the device list is owned by [design-quality.md](design-quality.md) §2; this is the observed
-kit. Treat as defaults to avoid unless the idea demands one piece:
-eyebrow pill → two-line headline with a grey or accent second line (9/19) →
-grey subhead → ink + ghost buttons → "no credit card" micro-line → product mock
-fading into a pastel aurora; Tiempos/Instrument Serif headline over Geist;
-blueprint frames (dashed rails, "+" corner marks, hatch bands, dot-grid cards);
-library effects (orbiting integration icons, shimmer/star-border buttons, dual
-marquees, container-scroll hero); avatar stack + "Rated 4.8" pills; dark + neon
-shader blob; particle vortex.
-
 **Moves that read as designed (best-rated templates):**
 - bottom-anchored photo hero: real full-bleed photo/video, h1 bottom-left, offer
   and CTA bottom-right (6/19)
@@ -630,15 +467,8 @@ shader blob; particle vortex.
 - one light→dark section shift mid-page for rhythm without decoration
 - text-link CTA with underline and arrow on brand sites instead of a filled button
 
-**Section order observed by page type** — a description of what templates do,
-not a recipe. Build the order from the section argument in
-[design-quality.md](design-quality.md) §1; use these only to check nothing
-the visitor needs is missing.
-- SaaS: hero → proof → features → how it works → testimonials → pricing → FAQ → CTA.
-  This is the default skeleton design-quality warns against; 11 sections (SalesHook) is too long.
-- Local service: hero + offer → why → services → schedule → pricing → people →
-  reviews → location → FAQ → offer again (people before reviews).
-- Brand / agency: wordmark or photo hero → selected work → manifesto → stats → contact.
+**Section order:** build it from the section argument ([design quality](design-quality.md) §1). Local
+service pages usually need offer → why → services → schedule → prices → people → location → FAQ.
 
 **Data and dashboards:** card titles as plain-language sentences plus a one-line
 subtitle saying what the chart shows; direct labels instead of legends; status
@@ -647,31 +477,15 @@ production-ready Dribbble shot was the least flashy one built this way.
 
 ### 7. Motion
 
-Durations, easing, token names, reduced motion and the reveal-must-not-hide
-rule live in [motion.md](motion.md) (§2, §4, §7); this section keeps only
-what the sites showed.
-
-- Observed: scroll reveals rise 24–32px and fade, once; staggered lists ~60ms
-  per item.
-- Reveal-on-scroll left whole viewports blank on two templates when landing
-  mid-page (anchor link, refresh, print); see motion.md §7.
-- Motion that earned its place: hero image growing with scroll, statements
-  filling with ink, letter-rise on a wordmark, physics on playful brand stickers.
-- Operational screens: motion only to explain change ([motion.md](motion.md) §1).
+Observed only: reveals rise 24–32px and fade once, ~60ms stagger; two templates left whole viewports
+blank when landing mid-page. Rules: [motion.md](motion.md) §2, §4, §7.
 
 ### 8. Content realism
 
-- Real draft copy in the product's voice; no lorem or "Your headline here".
-- Sample data for prototypes uses believable, non-round numbers, varied dates,
-  region-appropriate names; never stock "Acme".
-- **Never invent proof** on a real product's page: prices, customer counts,
-  testimonials, logos come from the user; otherwise a marked placeholder `{{price}}`.
-- Avoid filler: "revolutionize", "supercharge", "cutting edge", "effortless",
-  "seamless", "next level", "harness the power", "world class"; Thai equivalents
-  such as "ยกระดับ", "ไร้รอยต่อ", "ครบจบในที่เดียว" without a concrete claim.
-- Sentence case for headings and buttons (Latin).
-- System messages are calm and specific: "ส่งใบแจ้งหนี้ถึง Dana แล้ว";
-  "อัปโหลดไม่สำเร็จ ไฟล์เกิน 20 MB".
+Real draft copy in the product's voice, believable non-round numbers and local names; no lorem,
+"Acme" or filler ("seamless", "supercharge", "ยกระดับ", "ไร้รอยต่อ", "ครบจบในที่เดียว"). Invented proof:
+never ([design quality](design-quality.md) §6). System messages are calm and specific:
+"อัปโหลดไม่สำเร็จ ไฟล์เกิน 20 MB".
 
 ### 9. Thai and mixed-script typography
 
@@ -679,8 +493,8 @@ Measured on Wongnai, LINE MAN Wongnai, SCB, Agoda, Nike TH, Apple TH.
 
 - Observed: Thai display faces with small x-height (DB Heavent, Sukhumvit) are set 2–4px
   larger than the Latin equivalent. For other faces follow the 0.85–0.95× rule in
-  [visual-system.md](visual-system.md) "Thai with Latin display faces".
-- Thai body line-height as observed (rule: [visual-system.md](visual-system.md) Typography; LMWN 16/26, Wongnai 16/24 and 18/28, SCB
+  Part A "Thai with Latin display faces".
+- Thai body line-height as observed (rule: Part A; LMWN 16/26, Wongnai 16/24 and 18/28, SCB
   14/25.2, Nike TH 16/28). Agoda's 14/18 (≈1.3) crowds stacked marks — treat
   ≤1.35 on Thai body as a defect to inspect.
 - **Thai body measure (measured 2026-11-08, 10 Thai news, bank and reference sites,
@@ -716,11 +530,11 @@ evidence of visual direction, never of usability.
 | Tell | Fix |
 |---|---|
 | 1.5 line-height and 0 tracking on big headlines | §1 tables (Latin only) |
-| Bold 700 on headlines and every label | display 400–500, labels 500 |
+| Bold 700 on headlines and every label | Latin display 400–600, Thai 600–700; labels 500 |
 | #000 on #fff | ink on off-white ground |
 | Many sizes in the 13–24px band | named styles on one scale; drop the middle band |
 | Many greys | three tones or ink alpha |
-| Brand color on every button, icon, heading | ink primary; accent ≤2 strong uses per viewport |
+| Brand color on every button, icon, heading | accent ≤ 10% of the area, on the action |
 | Equal 16px gaps everywhere | three gap bands |
 | Mixed radii; 8px on everything by default | choose a radius camp; nested formula |
 | Bordered + shadowed card for every block | space first; hairline or tint; shadows only on floats |
@@ -769,26 +583,16 @@ face for the subject; a preset is a metric bundle, not a look to ship as-is.
 
 ### 13. Craft pass
 
-After UX decisions and the idea sentence are settled:
+1. Run the build order in [UI core](ui-core.md) §2 and map tokens (or a §12 preset) onto §1–§4.
+2. Set display type by size: weight, tracking, line-height, balanced breaks. A print or poster
+   direction puts the hero headline at about 6–6.5rem on desktop, Thai included.
+3. One bespoke hero visual, a visual anchor in most sections ([visual-assets.md](visual-assets.md)),
+   at most one signature move; one hero picture may break out of its band.
+4. Render at 1440 and 390 and compare with one designed page of the same kind
+   ([UI core](ui-core.md) §5); then `scripts/contrast.py`.
 
-1. Map project tokens (or a preset) onto §1–§4 roles; define named text styles.
-2. Reduce: one radius camp, three text tones, one accent, few type steps.
-3. Set display type: weight, tracking, line-height by size; balance line breaks. A
-   print or poster direction puts the hero headline at poster scale (about 6–6.5rem on
-   desktop, Thai included); 5rem in a half column reads as a heading, not a poster.
-   One hero picture may break out of its band edge into the next section (one per page).
-4. Apply the gap bands; replace containers that spacing can do.
-5. Shadows only on floats; hairlines only where they carry meaning.
-6. One bespoke hero visual plus a visual anchor in most sections
-   ([visual-assets.md](visual-assets.md)); at most one signature move.
-7. Content realism pass (§8).
-8. Render desktop + 390px; run the design-quality critique and
-   `scripts/contrast.py`; compare side by side with one benchmark site of the
-   same category from the evidence files.
-
-Ship checks (marketing pages): skip link, focus rings, current nav item, no `#`
-links, 404, legal links, favicon, title/meta/OG, alt text, form validation,
-no horizontal overflow at 390px with the primary action in the first screen.
+Ship checks (marketing pages): skip link, focus rings, current nav item, no `#` links, 404, legal
+links, favicon, title/meta/OG, alt text, form validation, no overflow at 390px.
 
 ### Credits
 

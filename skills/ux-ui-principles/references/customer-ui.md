@@ -76,6 +76,9 @@ Copy for these pages — headline, CTA, proof placement — is in
 
 ## Brand and emotion
 
+Home, account, order and tracking screens meet [UI core](ui-core.md) §3c (their thing leads, one next step,
+two or three forms of evidence).
+
 - Brand expression lives in type, color, imagery, motion and voice; keep it
   out of the way of the task on transactional steps.
 - Tone adapts to context: warm on marketing, precise on payment, calm and

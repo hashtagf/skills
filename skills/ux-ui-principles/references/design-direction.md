@@ -147,13 +147,13 @@ is in [motion](motion.md) §1. A public page at any motion dial still ships a he
 | Hierarchy leads with | Status, amount, risk | Value proposition, CTA |
 | Density | High | Low–medium |
 | Variance | Low | Can be high |
-| Motion | Feedback only | Storytelling allowed |
-| Color | Semantic, restrained | Brand-driven |
+| Motion | Feedback and live data | Storytelling allowed |
+| Color | One brand ramp plus semantic | Brand-driven |
 | Layout | Structured, predictable | Expressive, flexible |
 | Success means | Fewer errors, faster review | Understanding and conversion |
 
-Beauty that fits a back office is precision and calm; beauty that fits a
-landing page is an idea and rhythm. Judge each by its own column.
+Beauty that fits a back office is precision and organised richness ([UI core](ui-core.md) §3b);
+beauty that fits a landing page is an idea and rhythm. Judge each by its own column.
 
 ## 7. Direction exploration — art direction before build
 
@@ -203,7 +203,7 @@ clean) carry no direction: ask for a reference or run the §9 interview.
 
 | User says | Means on screen | Style base (+ accent) | Dials V · M · D |
 |---|---|---|---|
-| น่าเชื่อถือ, มืออาชีพ, ทางการ / trustworthy, professional | Calm hierarchy, semantic color, no decoration | Minimal | 2 · 2 · 6 |
+| น่าเชื่อถือ, มืออาชีพ, ทางการ / trustworthy, professional | Clear hierarchy, one confident brand tone, real evidence and exact details; not bare. Product UI: [UI core](ui-core.md) §3b | Minimal with a strong second tone | 3 · 3 · 6 |
 | หรู, พรีเมียม / premium, luxury | Type-led, generous space, few colors, slow restrained motion | Editorial (+ subtle glass) | 5 · 3 · 2 |
 | สนุก, เป็นมิตร, น่ารัก / playful, friendly | Rounded shapes, warm color, bouncy feedback | Soft UI or claymorphism | 5 · 5 · 3 |
 | กล้า, ดิบ, แตกต่าง / bold, raw, different | Heavy borders, clashing flat color, big type | Neo-brutalism | 7 · 4 · 4 |
@@ -213,7 +213,7 @@ clean) carry no direction: ask for a reference or run the §9 interview.
 | ย้อนยุค, เรโทร / retro, nostalgic | Period type, textures, saturated palette | Retro / Y2K | 7 · 5 · 4 |
 | เกม, มันส์ / gaming, high energy | Neon, angular, fast motion | Cyberpunk | 8 · 7 · 5 |
 | สำหรับนักพัฒนา / for developers | Mono accents, code fragments, dense | Terminal / developer | 3 · 2 · 7 |
-| ข้อมูลเยอะ, ทำงานเร็ว / data-heavy, fast | Dense rows, keyboard-first, no motion | Minimal (dense) | 2 · 1 · 9 |
+| ข้อมูลเยอะ, ทำงานเร็ว / data-heavy, fast | Dense rows, keyboard-first, motion only for live values | Minimal (dense) | 2 · 1 · 9 |
 
 Words the user can use to steer later (offer these when they say "ไม่ชอบ แต่บอกไม่ถูก"):
 - **Direction:** "bolder", "quieter", "more premium", "more playful", "more like <reference>".

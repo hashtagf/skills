@@ -4,7 +4,8 @@ Web guidance in this skill applies to mobile web. Native apps add platform
 conventions, device permissions, notifications, offline use and app-store
 constraints. Always check the current platform guidelines before prescribing
 exact values; they change with OS releases. Source IDs resolve in [sources.md](sources.md).
-Mobile layout blueprints are B01–B05 in [the layout library](../assets/layouts/mobile.md).
+Mobile layout blueprints are B01–B05 in [the layout library](../assets/layouts/mobile.md); how a home or
+tracking screen looks alive is [UI core](ui-core.md) §3c.
 
 ## Platform conventions
 

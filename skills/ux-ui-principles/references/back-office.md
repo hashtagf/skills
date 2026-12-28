@@ -185,7 +185,7 @@ layouts. Record these in [design-context.md](../assets/design-context.md):
 | Content width | Reading pages vs full-width tables |
 | Spacing | Section, group and field spacing tokens |
 | Typography | Title, label and value hierarchy; tabular numerals |
-| Density | Compact / comfortable / expanded and who uses each; comfortable default, compact opt-in for the whole app ([visual-system.md](visual-system.md) "Density"); every look in `assets/backoffice/styles.json` has a `compact` set (`backoffice_preview.js --density compact`) |
+| Density | Comfortable / compact and who uses each; comfortable default, compact opt-in for the whole app ([visual-system.md](visual-system.md) "Density"); every look in `assets/backoffice/styles.json` has a `compact` set (`backoffice_preview.js --density compact`) |
 | Action hierarchy | One primary per region; secondary; destructive styling and confirmation rules |
 | Status vocabulary | One name and tone per status across all pages, from five tones: ok · warn (needs attention) · bad · info (waiting on someone, in progress) · neutral (draft, archived); an entity → status → tone table lives in DESIGN.md |
 | Feedback | Success, error, loading, empty, no-permission and stale-data patterns |
@@ -237,7 +237,7 @@ a **direction** is a customer-page visual system (`directions.json`).
 
 `sheet-<screen>.jpg` puts all looks side by side for one screen (the
 quickest way to choose); `<look>-components.jpg` and `<look>-states.jpg` are
-full-size singles, and `<look>-records.jpg` / `<look>-approval.jpg` are kept as
+full-size singles, and `<look>-records.jpg` / `-approval.jpg` / `-overview.jpg` are kept as
 full-size singles too. `--style-sheets` also writes `sheet-<look>.jpg`. All use
 one payments sample so looks compare fairly, fill the viewport with realistic
 data (14 to 24 rows, mixed statuses, selection, row actions, a pager, a
@@ -274,10 +274,15 @@ actions sit in the thumb zone, and every target is 44px or more. Only
 `<look>-m-states.jpg` and `<look>-m-components.jpg` are kept as full-size
 singles; the rest are in the sheets. Tablet and RTL: run `node scripts/backoffice_preview.js --width 820 --height 1366` and `--rtl`; see [visual system](visual-system.md) Part B "Tablet" and [i18n](i18n-performance.md) "Right-to-left".
 
+**Overview pictures** (`<look>-overview.jpg`, `sheet-overview.jpg`) show [UI core](ui-core.md) §3b on every
+look, in two silhouettes from one data set: a payment flow leads on side-nav looks, a bank-run timeline
+on rail and top-nav looks. Take the move (the business object leads; totals reconcile), then draw your
+own business's object: not every back office has a flow or a map.
+
 Dashboard surfaces follow what the strongest 21st.dev dashboards do
 ([study](../assets/evidence.md)): quiet cards with a 1px edge and a soft
 layered shadow on a faintly glowing ground, one emphasised KPI card, KPI values
-with an icon chip, a delta pill and a sparkline with a gradient area, charts
+with an icon, a delta pill and a sparkline with a gradient area, charts
 with rounded gradient bars or a gradient area under the line, a donut
 (2–5 parts, with legend; see [data-visualization.md](data-visualization.md#dashboard-widgets)), a segmented range control and an avatar stack, a workspace switcher, a
 section label and a month-end progress card in the sidebar, and count tabs

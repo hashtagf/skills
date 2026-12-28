@@ -21,7 +21,7 @@ but never the Floor.
 ## 2. Pre-emit critique
 
 Before writing code, score the plan 1–5 (plan-only check; the final score is the [review loop](review-loop.md) rubric) on Philosophy (one idea), Hierarchy,
-Execution, Specificity (could only be this product), Restraint, Variety.
+Execution, Specificity (could only be this product), Restraint (no noise; bareness scores low too), Variety.
 Anything under 3 is revised before building, and the weakest axis plus the
 planned fix goes in the hand-off.
 

@@ -2477,6 +2477,79 @@
       "must_not_read": [
         "back-office"
       ]
+    },
+    {
+      "id": 131,
+      "field": "answer",
+      "category": "ui-core",
+      "prompt": "หน้าหลังบ้านเรา UX ถูกแล้ว แต่ UI ไม่สวยเลย ต้องแก้อะไรก่อนหลัง",
+      "expected_output": "Rank content first, greyscale layout (size, space, alignment), then separation, 60-30-10 colour, then one signature; concrete swaps such as giving KPI cards a base, delta and trend, leading with the business object, and colouring only exceptions.",
+      "files": [],
+      "assertions": [
+        "Gives an order that starts with ranking or hierarchy, not colour",
+        "Names at least three concrete changes with values",
+        "Mentions a second tone or area proportion, accent at most about 10%"
+      ],
+      "expected_reads": [
+        [
+          "ui-core"
+        ]
+      ],
+      "must_not_read": [
+        "engagement"
+      ]
+    },
+    {
+      "id": 132,
+      "field": "answer",
+      "category": "ui-core",
+      "prompt": "What accent proportion should we use: 60-30-10 or 70-20-10?",
+      "expected_output": "60-30-10 as the single project default: accent at most 10% and only for action, usually 3-5% in product UI; a brand field may take the 60 or 30.",
+      "files": [],
+      "assertions": [
+        "Commits to 60-30-10 as the default",
+        "Says accent is at most 10% and reserved for action or the one thing to notice",
+        "Does not present it as a research finding"
+      ],
+      "expected_reads": [
+        [
+          "ui-core",
+          "color-palette"
+        ]
+      ],
+      "must_not_read": [
+        "back-office"
+      ]
+    },
+    {
+      "id": 133,
+      "field": "answer",
+      "category": "ui-core",
+      "prompt": "ขอหลังบ้านที่ดูมืออาชีพระดับองค์กร ต้องมีอะไรบนหน้าภาพรวมบ้าง",
+      "expected_output": "Organised richness, not bareness: a shell that shows scale, the live business object as the largest block, at least four forms of evidence, people and time, one brand ramp with depth.",
+      "files": [],
+      "assertions": [
+        "Puts the business's own object (not a KPI row) as the leading block",
+        "Asks for at least four forms of evidence, with a base or trend on figures",
+        "Does not equate professional with minimal or undecorated"
+      ],
+      "expected_reads": [["ui-core"]],
+      "must_not_read": ["engagement"]
+    },
+    {
+      "id": 134,
+      "field": "answer",
+      "category": "ui-core",
+      "prompt": "หน้าติดตามพัสดุในแอปลูกค้าดูจืดมาก แต่หน้าจ่ายเงินก็อยากให้มีชีวิตชีวาด้วย ทำเหมือนกันได้ไหม",
+      "expected_output": "Tracking leads with the parcel as an object, one next step, two or three forms of evidence and a true human detail; payment stays plain with clear totals and no richness quota.",
+      "files": [],
+      "assertions": [
+        "Leads the tracking screen with the parcel or route and its real state",
+        "Keeps the payment screen plain and says why",
+        "Offers one moment of motion tied to a real state change, with reduced motion"
+      ],
+      "expected_reads": [["ui-core", "customer-ui", "mobile-native"]],
+      "must_not_read": ["back-office"]
     }
   ]
 }

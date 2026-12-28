@@ -1,26 +1,27 @@
 # App-screen rules (Operate surface)
 
 Pages people work in: dashboards, admin, settings, inboxes. Complements
-[back-office](back-office.md).
+[back-office](back-office.md); the eight visual principles are in [UI core](ui-core.md).
 
 ## 1. One question per page
 
 Write the page's one question in one line. The biggest element answers it;
 the largest figure matches the title row's sentence; blocks that do not serve
-it are cut. Three numbers beat a chart when three numbers suffice.
+it are cut. Cutting is for noise, not for context: trend, owner, freshness and history stay
+([UI core](ui-core.md) §3b sets the minimum richness).
 
-## 2. Quiet chrome, with numbers
+## 2. Calm chrome, rich content, with numbers
 
 Marketing-page bans relax here, within limits:
 - 1px decorative container, card and row borders at about 1.1–1.3:1 against
-  the ground; a border **or** a shadow, never both. Input and control
-  boundaries keep ≥ 3:1 ([forms.md](forms.md), [accessibility.md](accessibility.md)). Shadows only on floating elements (menus, dialogs).
+  the ground, with at most one faint shadow (`0 1px 2px`, 4–6 %). Input and control
+  boundaries keep ≥ 3:1 ([forms.md](forms.md), [accessibility.md](accessibility.md)). Large shadows only on floating elements (menus, dialogs).
 - Row rules 3–7% darker than the surface; prefer lines over zebra and a header
   band unless the chosen back-office look sets them (the look in
   `assets/backoffice/styles.json` wins; see [back-office.md](back-office.md)).
 - Pills 16–24px tall, tinted, inside rows. At most one tracked uppercase label
   per screen.
-- Accent only for state that needs attention and the primary action.
+- Accent for the primary action, the active place and data; semantic colours for state.
 
 ## 3. Grid arithmetic closes
 
@@ -39,8 +40,8 @@ pinned action or total. Tables of 5 columns or fewer run about 760px wide at
 
 ## 5. Generated-dashboard tells
 
-KPI values at 24–30px, not 48; no sparkline on every KPI; no icon in a tinted
-circle per KPI; line charts 2px straight with 3–5 faint gridlines and no legend
+KPI values at 24–30px, not 48; a sparkline only with real points, a marked end and a named base
+(a decorative squiggle is the tell, not the sparkline); icons that name the metric, not filler; line charts 2px with 3–5 faint gridlines and no legend
 for one series; thin donuts without a legend carrying label, value and percent (see [data-visualization.md](data-visualization.md#dashboard-widgets)); an empty chart shows the zero
 line and one sentence, not an illustration.
 
@@ -68,8 +69,8 @@ destructive confirm, a required decision). Otherwise inline, a sheet or a page.
   repeated inspect/edit; full-width operational layouts over decorative sections.
 - **Palette.** One neutral ground, one brand hue, a semantic set (success,
   warning, danger, info) that never doubles as decoration. A one-note palette
-  cannot show status. Colour covers about 3 % of the screen (10–15 % only for tinted
-  styles); charts default to one accent plus neutrals, ≤4 hues unless the categories
+  cannot show status. Accent and status colour cover about 3–5 % of the screen
+  ([UI core](ui-core.md) §1; a tinted brand ground is a surface, not accent); charts default to one accent plus neutrals, ≤4 hues unless the categories
   need more ([data visualization](data-visualization.md)). A chart with no hue on its
   main data element reads as a kit.
 - **Never ship:** empty state without a next action; error that discards the
@@ -99,7 +100,8 @@ Plain chrome is not an anonymous product. Every from-scratch console gets, on to
 - **Voice:** empty, loading and success copy says what is happening and what to do,
   in the product's tone ("Your first request will bring this chart to life").
 - **Surfaces:** a tinted ground, white panels, a pale brand tint for the active nav
-  item, selected rows and tags. Reference: `assets/references/canopy-dashboard.jpg`.
+  item, selected rows and tags. Reference: `assets/references/backoffice-flow.jpg`,
+  `ferry-refunds.jpg` (queue), `canopy-dashboard.jpg` (first run).
 
 ## 9. Proving the states and the numbers (learned on a roaster back office)
 

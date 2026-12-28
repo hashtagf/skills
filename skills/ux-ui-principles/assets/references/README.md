@@ -26,6 +26,10 @@ Rows marked *Our own build* were made with this skill and checked by its scripts
 | `doc-kami-parchment` | editorial | c1 | Studio letter on parchment: register strip, large serif with italic, three pillars under a rule. |
 | `saas-landing` | landing | c5 | Plain product landing: big tight grotesk, one accent button, three honest feature columns. |
 | `pricing-page` | pricing | c5 | Three plans, one recommended with accent border and badge, billing toggle; beauty from spacing. |
+| `backoffice-flow` | product | c10 | Overview led by the business object: 63 payments drawn as one narrowing flow through five stages, with amounts and the people holding them; KPIs with trends above, decisions beside it, table and activity below. The totals reconcile. Our own build (look: `forest`). |
+| `ferry-refunds` | product | c10 | Work queue that is rich but calm: who waits and for how long as a bar, the owner's face, a detail panel with approval steps, checks and history, one decision at its foot, and why the money is stuck. Our own build. |
+| `backoffice-timeline` | product | c10 | A second silhouette from the same data: icon rail, bank runs on a clock with a now line and a cut-off, KPIs as a 2 × 2 block at the side. Our own build (look: `mint`). |
+| `ferry-operations` | product | c10 | Control room: a live map of the fleet at the centre, two risky departures with a forecast chart and a deadline, fleet table with progress. Take the idea that the map *is* the business, not the map. Our own build. |
 | `canopy-dashboard` | product | c10 | A product console with a brand: ornamental leaf mark, light sidebar with a pale-green active item, DM Sans body over Manrope headings, one deep-green hero card with a MongoDB → Canopy → AI diagram that sells the first action, warm off-white ground, copy with a voice ("A little quiet, for now"). Empty first-run state, not a blank table. Our own build (look: `canopy`). |
 | `dating-web` | product | c10 | Product with a point of view: serif numerals on tan, italic captions, one accent bar in a black bar chart. |
 | `weekly-update` | report | c7 | Dark slide: one sentence with the number that matters in accent. |
@@ -46,5 +50,5 @@ Rows marked *Our own build* were made with this skill and checked by its scripts
 - **One decisive move per page**: a giant numeral, a full-bleed photograph, a three-line serif headline. Everything else is quiet.
 - **Type voice before colour**: roman with an italic phrase, tiny mono register labels, serif numerals for numbers that matter.
 - **Real imagery or none**: a photograph carries the page, or type and rules do all the work. No clip-art illustration.
-- **Product pages are plain in chrome, not in character**: dashboards, pricing and docs get beauty from spacing, a real font pair, a brand mark and one signature element (a first-run hero, a diagram, a status story); not from effects.
+- **Product pages are calm in chrome, rich in content**: the business object leads, figures carry trends, people and times are visible ([UI core](../../references/ui-core.md) §3b); a real font pair and a brand mark finish it. Pricing and docs get beauty from spacing.
 - **Content belongs to a subject**: every reference speaks about one real thing with specific nouns and numbers.
