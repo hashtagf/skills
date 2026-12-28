@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-28
+
+### Added (ux-ui-principles: UI core)
+- `references/ui-core.md`: the eight UI principles (contrast, hierarchy, whitespace, proximity, alignment, line length, consistency, 60-30-10) with one set of numbers, a build order (rank → greyscale → separate → colour → character → finish), plain → designed swaps and the precedence when rules disagree. Opened first for anything visible.
+- `scripts/_principles.js`: measures the eight on the rendered page; `render_check.js` prints one `principles` line per viewport and `check.py --render` shows it. `LOOK` is a prompt to inspect and never fails a run.
+- Evals 131–132 and one regression case.
+- `ui-core.md` §3b "professional and alive": the richness minimum for product screens (shell with scale, a live domain object, four forms of evidence on an overview and three on a queue, people and time, a depth system). `_principles.js` adds check `9 alive` on desktop product screens.
+- `ui-core.md` §3c: the same for customer app screens (their thing leads, one next step, two or three forms of evidence); checkout, forms, email and print are exempt.
+- `backoffice_preview.js`: new overview screen in two silhouettes (payment flow, bank-run timeline) for every look, kept as singles; four product references (`backoffice-flow`, `backoffice-timeline`, `ferry-operations`, `ferry-refunds`) that `look.py` lists first.
+- Evals 133-134 and a regression case for `9 alive` (four forms on an overview, three on a queue, n/a on a form).
+
+### Changed (ux-ui-principles: shorter, no conflicting rules)
+- `SKILL.md` has a reading budget (about 4 files before the first reply); the landing row opens fewer files; §3 goes from 7 steps to 6.
+- One owner per rule. Resolved: 60/30/10 vs 70/20/10 vs accent ≤ 5%; Latin display weight 400–600 vs Thai 600–700; two vs three density levels; fixed 48/36px rows vs per-look row heights; one signal rule for small elements.
+- "Professional / มืออาชีพ" no longer maps to minimal and undecorated in `design-direction.md`.
+- Product screens: restraint applies to chrome, not to content. Sparklines from real data, one faint shadow, and trend, owner, freshness and history are allowed again; they were being cut, which left back offices flat.
+- `visual-system.md` and `design-quality.md` lose sections that repeated other files and links that pointed to themselves.
+
+### Fixed (ux-ui-principles)
+- `render_check.js`: a docked bottom bar and text scrolled under a pane's footer no longer count as covered or overlapping text.
+- `render_check.js` no longer applies public-page composition rules to `noindex` pages.
+- `index_check.py` passes again (missing README rows).
+
 ## [0.17.0] - 2026-11-26
 
 ### Added (remote-test: team-shared VM test queue)
