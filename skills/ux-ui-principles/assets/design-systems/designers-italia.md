@@ -244,4 +244,3 @@ Use Bootstrap Italia 2.18.3 native CSS and Titillium Web. Build the documented s
 - [Typography](https://italia.github.io/bootstrap-italia/docs/organizzare-i-contenuti/tipografia/) — Font families and responsive headings.
 - [Spacing](https://italia.github.io/bootstrap-italia/docs/organizzare-gli-spazi/spaziature/) — Utility scale and syntax.
 - [Published source](https://github.com/italia/bootstrap-italia/blob/v2.18.3/dist/css/bootstrap-italia.min.css) — Pinned release dimensions and semantic variables.
-- [Download complete working example](/assets/demos/designers-italia-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

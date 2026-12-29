@@ -276,4 +276,3 @@ Use the real Scottish Government Design System4.3.0 CharacterCount component in 
 - [Focus](https://designsystem.gov.scot/styles/focus-states) — Visible keyboard focus guidance.
 - [Question](https://designsystem.gov.scot/components/question) — Question grouping structure.
 - [Error](https://designsystem.gov.scot/components/error-summary) — Recovery and error-summary guidance.
-- [Download complete working example](/assets/demos/scottish-government-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

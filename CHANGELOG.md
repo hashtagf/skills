@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-29
+
+### Changed (test-design)
+- The scenario list is shown and work continues in the same turn; the skill stops for an answer only when two readings of the scope would give different lists. It used to wait for confirmation every time.
+- Sensitive work continues at L4 with the reason stated instead of waiting for the user to accept the level.
+- Removed the per-level effort estimates in days; the measured working times stay.
+
+### Fixed (ux-ui-principles)
+- Removed 26 "Download complete working example" links in `assets/design-systems/`: the ZIP files were never part of the skill.
+
 ## [0.18.0] - 2026-12-28
 
 ### Added (ux-ui-principles: UI core)

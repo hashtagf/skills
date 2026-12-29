@@ -240,4 +240,3 @@ Use HDS Core5.2.2 base and selected component CSS. Group related checkboxes with
 - [Validation pattern](https://hds.hel.fi/patterns/forms/form-validation/) — Summary placement, links, correction and backend boundary.
 - [Design tokens](https://github.com/City-of-Helsinki/helsinki-design-system/tree/development/packages/design-tokens) — Typography, spacing and color roles.
 - [Official repository](https://github.com/City-of-Helsinki/helsinki-design-system) — Package architecture and MIT license.
-- [Download complete working example](/assets/demos/helsinki-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

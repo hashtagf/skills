@@ -225,4 +225,3 @@ For an authorized Michigan Engineering site, use the supported Forty-Two WordPre
 - [New-page workflow](https://training.engin.umich.edu/page-basics/new-page-checklist/) — Concrete navigation/editor steps.
 - [Contrast guidance](https://accessibility.engin.umich.edu/color-contrast/) — Default-theme and custom-color boundaries.
 - [Writing conventions](https://sites.google.com/a/umich.edu/engcom-wiki/web/writing-best-practices/text-content) — Sentence case and CTA conventions.
-- [Download complete working example](/assets/demos/michigan-forty-two-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

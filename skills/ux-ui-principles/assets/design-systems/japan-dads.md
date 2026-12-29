@@ -245,4 +245,3 @@ Implement a fictional public-service receipt lookup using DADS HTML input-text a
 - [Official system](https://design.digital.go.jp/dads/) — System scope, guidance and current release context.
 - [Foundations](https://design.digital.go.jp/dads/foundations/) — Typography, color, layout and other visual foundations.
 - [Implementation resources](https://design.digital.go.jp/dads/resources/) — Official design data, code examples and Markdown documentation.
-- [Download complete working example](/assets/demos/japan-dads-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

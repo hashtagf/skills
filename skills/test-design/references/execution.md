@@ -20,7 +20,7 @@ that tell a lead whether the process is working.
 ## 1. Scenario priority (P0–P3)
 
 Severity (templates.md §4) rates a **bug's** consequence. Priority rates a **scenario's**
-place in the running order. Every scenario gets one, set when the list is confirmed (step 3).
+place in the running order. Every scenario gets one, set when the list is drafted (step 3).
 
 | Priority | Meaning | Typical content | Runs |
 | ---| ---| ---| --- |

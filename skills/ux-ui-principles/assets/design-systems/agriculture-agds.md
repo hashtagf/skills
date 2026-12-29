@@ -237,4 +237,3 @@ Use AgDS Core and TaskList for a multi-task preparation transaction. Model todo,
 - [Foundations](https://design-system.agriculture.gov.au/foundations) — Core design foundations.
 - [Components](https://design-system.agriculture.gov.au/components) — Interface building blocks for service applications.
 - [Patterns](https://design-system.agriculture.gov.au/patterns) — Patterns for composing complete tasks.
-- [Download complete working example](/assets/demos/agriculture-agds-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

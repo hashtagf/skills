@@ -286,5 +286,4 @@ Use the supplied native Suomi.fi FileInput 18.0.0 React example with Source Sans
 - [Text component](https://designsystem.suomi.fi/components/text/) — Body, small and lead text sizes.
 - [Token source](https://github.com/vrk-kpa/suomifi-design-tokens/blob/master/src/tokens.json) — Actual spacing, color and radius values.
 - [Component repository](https://github.com/vrk-kpa/suomifi-ui-components) — React implementation, dependencies and MIT license.
-- [Download complete working example](/assets/demos/suomi-fi-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.
 - [Verified FileInput 18.0.0 implementation](https://www.npmjs.com/package/suomifi-ui-components/v/18.0.0) — Published package source: dist/esm/core/Form/FileInput/FileInput.js. The controlled value and FileList callback were checked against this release and exercised in a separate native build.

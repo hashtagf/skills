@@ -282,4 +282,3 @@ Compose an authorized HarvardSites research-event page using a Section Heading o
 - [Event one-pager](https://designsystem.harvardsites.harvard.edu/building-event-one-pager-summits-conferences-and-symposiums) — Component choices for agenda, sessions and attendee information.
 - [Accordion](https://designsystem.harvardsites.harvard.edu/accordion) — Secondary-content structure and independent open/close behavior.
 - [Image preparation](https://designsystem.harvardsites.harvard.edu/choose-right-image-size-and-format) — Approximate exports and format guidance.
-- [Download complete working example](/assets/demos/harvard-sites-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

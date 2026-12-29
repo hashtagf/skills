@@ -276,4 +276,3 @@ Create a VA service-process explanation with one va-process-list containing thre
 - [VA Design System](https://design.va.gov/) — Official foundations, content, components and governance.
 - [VA patterns](https://design.va.gov/patterns/) — Patterns for application tasks, prefill, signatures and recovery.
 - [VA components](https://design.va.gov/components/) — Component specifications, decisions and accessibility material.
-- [Download complete working example](/assets/demos/va-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

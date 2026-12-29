@@ -278,4 +278,3 @@ Create a Rivet 2.9.1 university workshop detail page using native HTML tabs. Loa
 - [Design tokens](https://rivet.iu.edu/design-tokens/) — Named values for shared visual decisions.
 - [Layouts](https://rivet.iu.edu/layouts/) — Starter layouts for applications and content pages.
 - [Components](https://rivet.iu.edu/components/) — Documented interface components.
-- [Download complete working example](/assets/demos/indiana-rivet-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

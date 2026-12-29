@@ -278,4 +278,3 @@ Build an independent ONS73.13.1 survey specimen using the native Checkbox and Mu
 - [Npm](https://service-manual.ons.gov.uk/design-system/guidance/install-with-npm) — Package contents and installation.
 - [Template](https://service-manual.ons.gov.uk/design-system/guidance/templating-in-nunjucks) — Server-side template adoption.
 - [Error](https://service-manual.ons.gov.uk/design-system/components/error-summary) — Error location and recovery guidance.
-- [Download complete working example](/assets/demos/ons-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

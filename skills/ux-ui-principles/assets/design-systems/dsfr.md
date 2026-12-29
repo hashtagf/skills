@@ -226,4 +226,3 @@ Explain DSFR accordion structure and scope. For an eligible state project use fr
 - [DSFR overview](https://www.systeme-de-design.gouv.fr/version-courante/fr) — Official system entry and resource categories.
 - [Scope of application](https://www.systeme-de-design.gouv.fr/version-courante/fr/premiers-pas/perimetre-d-application) — Official rules defining which organisations may use DSFR.
 - [Foundations](https://www.systeme-de-design.gouv.fr/version-courante/fr/fondamentaux) — Foundational design and identity guidance.
-- [Download complete working example](/assets/demos/dsfr-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

@@ -220,4 +220,3 @@ Use ar-poncho 2.0.320 on Bootstrap 3.4.1. Compose an accessible directory with a
 - [Typography](https://argob.github.io/poncho/identidad/tipografia/) — Current font families and semantic text guidance.
 - [Published CSS](https://github.com/argob/poncho/blob/master/dist/css/poncho.css) — Actual color, typography and geometry declarations.
 - [Bootstrap 3 grid](https://getbootstrap.com/docs/3.4/css/#grid) — Inherited responsive columns, gutters and container widths.
-- [Download complete working example](/assets/demos/poncho-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

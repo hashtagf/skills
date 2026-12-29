@@ -246,4 +246,3 @@ Build a local knowledge index with Codex 2.7.0 CSS-only SearchInput and buttons.
 - [Codex overview](https://doc.wikimedia.org/codex/latest/) — Official Wikimedia design-system entry.
 - [Accessing Codex](https://doc.wikimedia.org/codex/latest/using-codex/accessing-codex.html) — Available design and development resources.
 - [Style guide](https://doc.wikimedia.org/codex/latest/style-guide/overview.html) — Visual, content and interaction guidance.
-- [Download complete working example](/assets/demos/wikimedia-codex-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

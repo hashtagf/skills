@@ -222,4 +222,3 @@ Compose a Decanter 7.5.3/Tailwind 3 editorial event page. Use the preset, explic
 - [Decanter overview](https://decanter.stanford.edu/) — Official purpose, audiences and resource entry points.
 - [Developer installation](https://decanter.stanford.edu/for-developers/installation) — Version-specific implementation and configuration guidance.
 - [Designing in Figma](https://decanter.stanford.edu/for-designers/figma) — Official design-library entry.
-- [Download complete working example](/assets/demos/stanford-decanter-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

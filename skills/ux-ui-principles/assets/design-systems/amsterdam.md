@@ -264,4 +264,3 @@ Use Amsterdam open-source Switch CSS with a complete original theme. Preserve wr
 - [Switch documentation](https://designsystem.amsterdam/?path=/docs/components-forms-switch--docs) — Immediate binary setting semantics.
 - [Asset notice](https://github.com/Amsterdam/design-system/blob/develop/NOTICE.md) — Font, icon, branding and logo restrictions.
 - [Token package scope](https://github.com/Amsterdam/design-system/tree/develop/packages-proprietary/tokens) — Separate proprietary token layer.
-- [Download complete working example](/assets/demos/amsterdam-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

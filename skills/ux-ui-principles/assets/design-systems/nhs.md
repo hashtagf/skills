@@ -277,4 +277,3 @@ Build an independent appointment-preference question using NHS.UK Frontend 10.6.
 - [Radios](https://service-manual.nhs.uk/design-system/components/radios) — Group structure and states.
 - [Details](https://service-manual.nhs.uk/design-system/components/details) — Disclosure anatomy and current macro API.
 - [Frontend source](https://github.com/nhsuk/nhsuk-frontend) — Official implementation and distribution.
-- [Download complete working example](/assets/demos/nhs-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

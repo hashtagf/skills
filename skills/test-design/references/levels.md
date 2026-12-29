@@ -102,8 +102,8 @@ coverage actually complete?"
 **Closing criteria:** Security paths 100% with no waiver · all critical/high bugs closed ·
 completion report approved · go/no-go signed · prod smoke passed after deploy.
 
-**Real effort:** the reference authentication set is 12 modules / 64 scenarios / 18 files —
-budget 3–5 days to write and another 3–5 to run.
+**Real size:** the reference authentication set is 12 modules / 64 scenarios / 18 files —
+plan it as risk-ordered waves (SKILL.md rule 7), not one pass.
 
 **Delivery discipline at this size:** fill the highest-risk modules to 100% before touching
 the rest, and report per-file completeness. A single pass over ~45 scenarios reliably runs

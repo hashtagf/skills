@@ -225,4 +225,3 @@ Build a semantic Aksel v8 table using matching 8.18.0 CSS/React packages. Keep c
 - [Aksel design system](https://aksel.nav.no/designsystemet) — Official components, primitives, patterns and implementation entry.
 - [Design tokens](https://aksel.nav.no/grunnleggende/styling/design-tokens) — Official token reference.
 - [Aksel source](https://github.com/navikt/aksel) — Official source project and development history.
-- [Download complete working example](/assets/demos/nav-aksel-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

@@ -228,4 +228,3 @@ Use W3C core and advanced styles with main.js and the html.js enhancement marker
 - [Typography](https://design-system.w3.org/styles/typography.html) — Noto Sans and fluid scale.
 - [Settings](https://design-system.w3.org/settings/) — Color roles and font-loading behavior.
 - [Vertical spacing](https://design-system.w3.org/styles/vertical-spacing.html) — Stack mixin and explicit measures.
-- [Download complete working example](/assets/demos/w3c-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

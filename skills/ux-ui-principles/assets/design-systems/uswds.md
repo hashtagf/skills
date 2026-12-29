@@ -270,4 +270,3 @@ Build a fictional research-opportunity comparison using USWDS 3.14.0. Load the c
 - [Table](https://designsystem.digital.gov/components/table/) — Semantic comparison and scrolling.
 - [Accordion](https://designsystem.digital.gov/components/accordion/) — Panel states and markup.
 - [Developer setup](https://designsystem.digital.gov/documentation/developers/) — Distribution and asset paths.
-- [Download complete working example](/assets/demos/uswds-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

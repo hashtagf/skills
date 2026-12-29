@@ -65,7 +65,7 @@ of repeating them.
 
 **Priority (P0–P3) sets the running order** when time is short and decides which regression
 tier a scenario lands in — definitions and derivation from the risk matrix are in
-`execution.md` §1. Set it when the list is confirmed; keep P0 to roughly 10–15% of scenarios.
+`execution.md` §1. Set it when the list is drafted; keep P0 to roughly 10–15% of scenarios.
 
 **Shared Rules is what keeps a large module from bloating.** Anything true for every scenario —
 token lifetimes, currency handling, audit logging, rate limits — goes here once, and each
@@ -74,7 +74,7 @@ Without this, the same five rules get retyped in every scenario, which is most o
 a 40-scenario set and makes the rules drift apart as they're edited.
 
 **IDs:** `SC-<CODE>-<two digits>` where CODE abbreviates the module (LOGIN, PWD, ORDER, PAY).
-Numbers must not change once the list is confirmed, because bugs and the traceability matrix
+Numbers must not change once the list is shared, because bugs and the traceability matrix
 cite them. To add scenarios, append — never insert in the middle.
 
 ## 2. Scenario spec

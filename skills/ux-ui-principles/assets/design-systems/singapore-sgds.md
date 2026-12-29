@@ -312,4 +312,3 @@ Build a Singapore SGDS v3 planner using actual3.29.0 sgds-quantity-toggle and sg
 - [Breakpoints](https://www.designsystem.tech.gov.sg/foundations/layout/breakpoint) — Grid breakpoint and container reference.
 - [Tokens](https://www.designsystem.tech.gov.sg/foundations/design-tokens) — Layered token model.
 - [Semantic](https://www.designsystem.tech.gov.sg/foundations/colour/semantic-colour) — Semantic colour roles.
-- [Download complete working example](/assets/demos/singapore-sgds-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

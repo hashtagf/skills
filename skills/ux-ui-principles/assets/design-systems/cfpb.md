@@ -311,4 +311,3 @@ Create an independent CFPB-informed editorial worksheet using the actual 5.10.2 
 - [Expand](https://cfpb.github.io/design-system/components/expandables) — Component structure and variants.
 - [Install](https://cfpb.github.io/design-system/development/integrating-the-design-system-into-your-project) — Package and source build integration.
 - [Tokens](https://cfpb.github.io/design-system/development/design-tokens) — Scope of the newer token pipeline.
-- [Download complete working example](/assets/demos/cfpb-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

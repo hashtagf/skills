@@ -168,7 +168,7 @@ L = {
         "item": "Item", "risk_accepted": "Risk accepted",
         "wrote": "Wrote {n} file(s) to {out}",
         "skipped": "Skipped {n} existing file(s) (use --force to overwrite):",
-        "next": ("Next: confirm the scenario list with the work's owner before writing criteria, "
+        "next": ("Next: show the scenario list to the work's owner and start on the riskiest criteria, "
                  "then fill every TODO. Run `grep -rn TODO {out}` before handing over."),
     },
     "th": {
@@ -247,7 +247,7 @@ L = {
         "item": "รายการ", "risk_accepted": "ความเสี่ยงที่รับไว้",
         "wrote": "เขียนไฟล์ {n} ไฟล์ที่ {out}",
         "skipped": "ข้าม {n} ไฟล์ที่มีอยู่แล้ว (ใช้ --force เพื่อเขียนทับ):",
-        "next": ("ขั้นถัดไป: ยืนยัน scenario list กับเจ้าของงานก่อนเขียน AC แล้วเติมทุกจุดที่เป็น TODO "
+        "next": ("ขั้นถัดไป: ส่ง scenario list ให้เจ้าของงานดู แล้วเริ่มเขียน AC ที่เสี่ยงสุดได้เลย จากนั้นเติมทุกจุดที่เป็น TODO "
                  "และรัน `grep -rn TODO {out}` ก่อนส่งมอบ"),
     },
 }

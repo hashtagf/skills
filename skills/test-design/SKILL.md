@@ -38,16 +38,16 @@ work warrants.
 Infer it from the request; ask only when genuinely ambiguous. If you can infer it, say
 which level you picked and why.
 
-| Level | Signals | Deliverable | Effort |
-| ---| ---| ---| --- |
-| **L1 Smoke** | bugfix, hotfix, small change, "just check nothing broke" | one checklist (5–15 items) + 3-line "After deploy" block (not counted in the 15) | 15–30 min |
-| **L2 Module** | new feature, one flow / one screen, "write test cases for this" | scenario specs + a checklist per scenario | half a day |
-| **L3 System** | epic / release / several screens, "test the whole X system" | several modules + Edge paths + NFR + traceability | 1–2 days |
-| **L4 Critical** | auth, payment, permissions, personal data, migration, "is our coverage complete?" | L3 + full Security paths + Test Plan + Completion Report | 3–5 days |
+| Level | Signals | Deliverable |
+| ---| ---| --- |
+| **L1 Smoke** | bugfix, hotfix, small change, "just check nothing broke" | one checklist (5–15 items) + 3-line "After deploy" block (not counted in the 15) |
+| **L2 Module** | new feature, one flow / one screen, "write test cases for this" | scenario specs + a checklist per scenario |
+| **L3 System** | epic / release / several screens, "test the whole X system" | several modules + Edge paths + NFR + traceability |
+| **L4 Critical** | auth, payment, permissions, personal data, migration, "is our coverage complete?" | L3 + full Security paths + Test Plan + Completion Report |
 
 **Auto-escalation rule:** if the work touches **money, permissions, personal data, or
 authentication**, use L4 even when the user asked for "just a few test cases". State the
-reason briefly and offer the option to scale down — let them decide. Never scale down
+reason briefly, continue at L4, and scale down only if they ask. Never scale down
 silently: the damage from missing something here is not symmetric with the time saved.
 
 "Personal data" here means **sensitive data** (national id, financial, health, biometrics,
@@ -155,9 +155,12 @@ Reasons are in parentheses — understanding the reason tells you when a rule ca
    in the reference payment set, 16 of 25 scenarios had criteria silently shortened in the
    checklist — parenthetical conditions dropped — so the thing QA ticks stopped matching the
    thing the developer agreed to.)
-4. **Confirm the scenario list with the work's owner before writing full specs.** Send the
-   table of IDs, names, types, and priorities first. (Writing 40 specs and then learning the scope was
-   wrong is the most painful way to lose a day on this work.)
+4. **Show the scenario list first, then keep going.** Send the table of IDs, names, types,
+   and priorities, state the scope you assumed, and continue with the highest-risk specs in the
+   same turn; the owner corrects the list whenever they reply. Stop for an answer only when two
+   readings of the scope would produce different scenario lists and no source settles it.
+   (Starting with the riskiest scenarios keeps the cost of a wrong guess small; an unanswered
+   confirmation leaves the team with no test cases at all.)
 5. **Always write down what is out of scope.** Anything you did not test needs a name in
    the document. (A document that doesn't say what was skipped reads as "everything is
    tested", which is more dangerous than having no document.)
@@ -180,8 +183,8 @@ Reasons are in parentheses — understanding the reason tells you when a rule ca
    the team writes Thai mixed with English technical terms, write that. (The readers are QA,
    developers, and PMs — this is a working document, not a showcase.)
 10. **With no PRD, write your assumptions down as a numbered list** (A1, A2, …) in the index,
-    reference them from the criteria that depend on them, and ask for confirmation before the
-    set gets run. (You will have to assume things — token lifetimes, refund policy, who may do
+    reference them from the criteria that depend on them, and list them in your reply so the
+    owner can correct them before the set gets run. (You will have to assume things — token lifetimes, refund policy, who may do
     what. Numbered assumptions are correctable in one message; assumptions buried inside
     criteria get discovered only when QA reports a failure that was never a bug.) What only
     the owner can decide goes to the PM as numbered **product questions** (Q1, Q2…) instead —
@@ -212,7 +215,7 @@ Reasons are in parentheses — understanding the reason tells you when a rule ca
 1. Determine level + work type       → tell the user what you picked and why
 2. Gather inputs + check readiness   → PRD, Figma, API spec, permission matrix, old bugs;
                                        Definition of Ready + product questions (release-readiness.md §1)
-3. Draft the module + scenario list   → ID / name / type / priority → confirm before continuing
+3. Draft the module + scenario list   → ID / name / type / priority → show it, state assumptions, continue
 4. Write the scenario specs           → templates in references/templates.md
 5. Convert criteria → checklists 1:1  → one scenario = one test task
 6. Push into the tracker              → references/clickup.md (4 tiers)
@@ -276,7 +279,7 @@ checklist QA ticks, which is how a criterion silently stops being tested.
 
 ### `scripts/scaffold.py` — file skeletons
 
-Generates the file skeleton for the chosen level. Use it once the scenario list is confirmed
+Generates the file skeleton for the chosen level. Use it once the scenario list is drafted
 (step 3 done) so you don't retype headings:
 
 ```bash

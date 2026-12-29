@@ -155,4 +155,3 @@ Build the local workshop-note example with @kern-ux/native 2.8.2 CSS and package
 - [KERN overview](https://www.kern-ux.de/) — Public-administration context and resource entry points.
 - [Design system](https://www.kern-ux.de/design-system/) — Foundations, components and the system’s approach.
 - [Integration guide](https://www.kern-ux.de/erste-schritte/entwicklerinnen/einbinden-von-kern/) — Documented native package and stylesheet setup.
-- [Download complete working example](/assets/demos/kern-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

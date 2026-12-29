@@ -416,4 +416,3 @@ Implement the two-field event enquiry using GOV.UK Frontend v6 and the unbranded
 - [Without GOV.UK branding](https://frontend.design-system.service.gov.uk/using-govuk-frontend-without-govuk-branding/) — Font, identity and Sass configuration.
 - [Include CSS](https://frontend.design-system.service.gov.uk/include-css/) — Dart Sass and package integration.
 - [Import JavaScript](https://frontend.design-system.service.gov.uk/import-javascript/) — Browser modules and initAll.
-- [Download complete working example](/assets/demos/gov-uk-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

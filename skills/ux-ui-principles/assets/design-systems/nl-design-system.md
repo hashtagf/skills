@@ -280,4 +280,3 @@ Use @utrecht/component-library-css 9.0.15 for a receipt definition list and prim
 - [Ecosystem overview](https://www.nldesignsystem.nl/) — Shared public-service design resources and community context.
 - [Developer introduction](https://www.nldesignsystem.nl/handboek/developer/introductie/) — Components, organizational themes and design-token architecture.
 - [Component catalog](https://www.nldesignsystem.nl/componenten/) — Discovering documented components and their available references.
-- [Download complete working example](/assets/demos/nl-design-system-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.

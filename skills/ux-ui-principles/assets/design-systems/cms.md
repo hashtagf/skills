@@ -285,4 +285,3 @@ Build a CMS Core 18.1.0 review screen. Load index.css and core-theme.css togethe
 - [CMS Design System](https://design.cms.gov/) — Official introduction, foundations and component catalogue.
 - [Developer guidance](https://design.cms.gov/getting-started/for-developers/) — Official integration routes and package guidance.
 - [Form review](https://design.cms.gov/patterns/Forms/form-review/) — Pattern for reviewing form information.
-- [Download complete working example](/assets/demos/cms-example.zip) — ZIP with full HTML, local CSS/JavaScript dependencies, supplied licenses and exact launch instructions. No build step is required.
